@@ -15,6 +15,8 @@
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lenis: smooth (inertia) page scrolling -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -77,6 +79,104 @@
       background: linear-gradient(180deg, #FFFFFF 0%, #B5B5B5 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== Lenis smooth scroll ===== */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+    .lenis.lenis-stopped { overflow: hidden; }
+    .lenis.lenis-smooth iframe { pointer-events: none; }
+
+    /* ===== Philosophy information wheel ===== */
+    #phil-wheel {
+      /* width / height / top are set from JS based on viewport */
+      transform: translateX(-50%);
+    }
+    .phil-disc {
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: radial-gradient(circle at 50% 20%, rgba(20, 20, 20, 0.35), rgba(8, 8, 8, 0.65) 60%);
+      backdrop-filter: blur(22px) saturate(110%);
+      -webkit-backdrop-filter: blur(22px) saturate(110%);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.6) inset, 0 -10px 60px rgba(255, 255, 255, 0.04);
+      transform: translateZ(0); /* own GPU layer so the blur isn't recomputed while the wheel turns */
+    }
+    #phil-rotor {
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .phil-item {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .phil-item-inner {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(480px, 78vw);
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      will-change: opacity;
+    }
+    .phil-item-badge {
+      width: 64px;
+      height: 64px;
+      margin-top: -32px; /* centre the badge on the rim */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: #f5f5f5;
+      color: #080808;
+      font-family: 'Chivo Mono', monospace;
+      font-weight: 700;
+      font-size: 1.35rem;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .phil-item-arrow {
+      position: relative;
+      width: 1px;
+      height: 72px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0.35));
+      margin-bottom: 22px;
+    }
+    .phil-item-arrow::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      border-right: 1px solid rgba(255,255,255,0.6);
+      border-bottom: 1px solid rgba(255,255,255,0.6);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .phil-item-title {
+      font-family: 'Chivo Mono', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #fff;
+      font-size: clamp(1.15rem, 2.4vw, 1.9rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .phil-item-desc {
+      font-size: clamp(0.85rem, 1.3vw, 1rem);
+      line-height: 1.65;
+      color: #c8c8c8;
+      max-width: 440px;
+    }
+    @media (max-width: 640px) {
+      .phil-item-badge { width: 52px; height: 52px; margin-top: -26px; font-size: 1.1rem; }
+      .phil-item-arrow { height: 48px; margin-bottom: 16px; }
     }
   </style>
 </head>
@@ -334,16 +434,24 @@
   </section>
 
   <!-- ================= PHILOSOPHY SECTION ================= -->
-  <section id="philosophy" class="relative py-28 overflow-hidden">
+  <!-- Tall wrapper: scrolling through it rotates the wheel while the inner stage stays pinned -->
+  <section id="philosophy" class="relative" style="height: 600vh;">
+   <div id="phil-stage" class="sticky top-0 h-screen overflow-hidden">
     <!-- Dark Studio Ambiance Background -->
     <div class="absolute inset-0 z-0">
       <img src="./assets/philosophy-bg.png" alt="The Philosophy Background" class="w-full h-full object-cover opacity-35" />
-      <div class="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]/60"></div>
     </div>
 
-    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 text-center">
+    <!-- Information Wheel: blurred disc + rotating rim with the five ideas -->
+    <div id="phil-wheel" class="absolute left-1/2 z-10 pointer-events-none" aria-hidden="true">
+      <div class="phil-disc absolute inset-0 rounded-full"></div>
+      <div id="phil-rotor" class="absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-20 max-w-[1400px] mx-auto px-6 md:px-12 text-center pt-24 sm:pt-28">
       <!-- Headers -->
-      <div class="space-y-3 mb-16">
+      <div id="phil-header" class="space-y-3">
         <h2 class="font-mono text-2xl sm:text-3xl md:text-4xl font-semibold uppercase tracking-wider text-white">
           THE PHILOSOPHY BEHIND ELITE CREST
         </h2>
@@ -352,32 +460,10 @@
         </p>
       </div>
 
-      <!-- Interactive 5-step Navigation Dots/Buttons -->
-      <div class="flex items-center justify-center gap-3 sm:gap-6 mb-12">
-        <button onclick="setPhilosophy(0)" id="phil-btn-0" class="phil-btn px-4 py-2 rounded-full border border-white bg-white text-black font-mono text-xs sm:text-sm font-bold transition-all duration-300">01</button>
-        <button onclick="setPhilosophy(1)" id="phil-btn-1" class="phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white">02</button>
-        <button onclick="setPhilosophy(2)" id="phil-btn-2" class="phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white">03</button>
-        <button onclick="setPhilosophy(3)" id="phil-btn-3" class="phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white">04</button>
-        <button onclick="setPhilosophy(4)" id="phil-btn-4" class="phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white">05</button>
-      </div>
-
-      <!-- Center Arched Feature Card (Figma style) -->
-      <div class="relative max-w-3xl mx-auto pt-10 pb-16 px-8 rounded-t-[180px] sm:rounded-t-[240px] border-t border-x border-white/20 bg-gradient-to-b from-white/10 to-transparent backdrop-blur-md">
-        <!-- Number Badge -->
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-white/30 bg-[#080808] text-white font-mono text-lg font-bold mb-6 shadow-xl">
-          <span id="phil-badge">01</span>
-        </div>
-
-        <div id="phil-content" class="transition-opacity duration-300 space-y-4">
-          <h3 id="phil-title" class="font-mono text-xl sm:text-2xl md:text-3xl font-bold tracking-wide uppercase text-white">
-            BEYOND THE SUCCESS STORY
-          </h3>
-          <p id="phil-desc" class="text-sm sm:text-base text-[#c0c0c0] max-w-xl mx-auto leading-relaxed">
-            The polished success story is only the last chapter. We go back to how the business was actually built.
-          </p>
-        </div>
-      </div>
+      <!-- Accessible text for screen readers (wheel itself is decorative) -->
+      <p id="phil-live" class="sr-only" aria-live="polite"></p>
     </div>
+   </div>
   </section>
 
   <!-- ================= BECOME A GUEST SECTION ================= -->
@@ -622,6 +708,39 @@
 
   <!-- ================= SCRIPTS ================= -->
   <script>
+    // ===== Buttery smooth page scrolling (Lenis) =====
+    // Skipped for visitors who ask for reduced motion; native scrolling is used instead.
+    let lenis = null;
+    if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // soft exponential ease-out
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+      });
+      // Hooks run right after Lenis updates the scroll, in the same frame (keeps animations in sync)
+      window.afterScrollFrame = [];
+      const lenisRaf = time => {
+        lenis.raf(time);
+        for (const fn of window.afterScrollFrame) fn();
+        requestAnimationFrame(lenisRaf);
+      };
+      requestAnimationFrame(lenisRaf);
+
+      // In-page links (#about, #philosophy, ...) glide with the same smoothing
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href');
+          const target = id.length > 1 && document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          lenis.scrollTo(target);
+          history.replaceState(null, '', id);
+        });
+      });
+    }
+
     // Mobile Drawer Toggle
     const mobileBtn = document.getElementById('mobile-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -677,32 +796,129 @@
       }
     ];
 
-    function setPhilosophy(index) {
-      const idea = philosophyIdeas[index];
-      const content = document.getElementById('phil-content');
-      const badge = document.getElementById('phil-badge');
-      const title = document.getElementById('phil-title');
-      const desc = document.getElementById('phil-desc');
+    // ===== Philosophy scroll wheel =====
+    const PHIL_STEP = 72;   // degrees between ideas on the wheel (360 / 5)
+    const PHIL_SETTLE = 0.55; // 0 = constant speed, 1 = full stop at each idea; in between = gentle slow-down
+    const PHIL_EASE = 0.09;   // fallback glide (only used if Lenis isn't running)
+    const philSection = document.getElementById('philosophy');
+    const philStage = document.getElementById('phil-stage');
+    const philWheel = document.getElementById('phil-wheel');
+    const philRotor = document.getElementById('phil-rotor');
+    const philLive = document.getElementById('phil-live');
+    const philHeader = document.getElementById('phil-header');
+    const philCount = philosophyIdeas.length;
+    const philReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let philActive = -1;
+    let philCurrent = null; // displayed wheel position
+    let philRunning = false;
+    let philLastFrame = 0;
+    let philTop = 0, philTotal = 1; // cached section metrics (no layout reads while scrolling)
 
-      // Update button styles
-      for (let i = 0; i < 5; i++) {
-        const btn = document.getElementById(`phil-btn-${i}`);
-        if (i === index) {
-          btn.className = 'phil-btn px-4 py-2 rounded-full border border-white bg-white text-black font-mono text-xs sm:text-sm font-bold transition-all duration-300';
-        } else {
-          btn.className = 'phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white';
-        }
-      }
+    // Build one item per idea, each rotated to its slot on the rim
+    const philItems = philosophyIdeas.map((idea, i) => {
+      const item = document.createElement('div');
+      item.className = 'phil-item';
+      item.style.transform = `rotate(${i * PHIL_STEP}deg)`;
+      item.innerHTML = `
+        <div class="phil-item-inner">
+          <div class="phil-item-badge">${idea.num}</div>
+          <div class="phil-item-arrow"></div>
+          <h3 class="phil-item-title">${idea.title}</h3>
+          <p class="phil-item-desc">${idea.desc}</p>
+        </div>`;
+      philRotor.appendChild(item);
+      return item.firstElementChild;
+    });
 
-      // Smooth fade transition
-      content.style.opacity = '0';
-      setTimeout(() => {
-        badge.innerText = idea.num;
-        title.innerText = idea.title;
-        desc.innerText = idea.desc;
-        content.style.opacity = '1';
-      }, 200);
+    const clamp01 = v => Math.min(1, Math.max(0, v));
+    const smooth = t => t * t * (3 - 2 * t);
+
+    function layoutPhilWheel() {
+      const vw = window.innerWidth;
+      const d = vw < 640 ? Math.max(vw * 1.7, 560) : Math.min(1500, Math.max(vw * 0.78, 680));
+      const stageTop = philStage.getBoundingClientRect().top;
+      const headerBottom = philHeader.getBoundingClientRect().bottom - stageTop;
+      philWheel.style.width = d + 'px';
+      philWheel.style.height = d + 'px';
+      philWheel.style.top = (headerBottom + (vw < 640 ? 70 : 100)) + 'px';
+      measurePhilSection();
     }
+
+    function measurePhilSection() {
+      const y = lenis ? lenis.animatedScroll : window.scrollY;
+      philTop = philSection.getBoundingClientRect().top + y;
+      philTotal = Math.max(1, philSection.offsetHeight - window.innerHeight);
+    }
+
+    // Scroll position -> wheel position (0..count-1).
+    // Mixes constant speed with an ease so the wheel slows near each idea but never stops dead.
+    function philPosition() {
+      const y = lenis ? lenis.animatedScroll : window.scrollY;
+      const p = clamp01((y - philTop) / philTotal) * (philCount - 1);
+      const seg = Math.min(Math.floor(p), philCount - 2);
+      const t = p - seg;
+      return seg + (1 - PHIL_SETTLE) * t + PHIL_SETTLE * smooth(t);
+    }
+
+    function drawPhilWheel(pos) {
+      philRotor.style.transform = `rotate(${(-pos * PHIL_STEP).toFixed(3)}deg) translateZ(0)`;
+
+      // Fade ideas as they travel away from the top of the wheel
+      // (faster on narrow screens, where neighbouring ideas would overlap)
+      const narrow = window.innerWidth < 640;
+      philItems.forEach((el, i) => {
+        const dist = Math.abs(i - pos);
+        const o = narrow ? 1 - dist * 1.7 : 1 - dist * dist;
+        el.style.opacity = Math.max(0, o).toFixed(3);
+      });
+
+      const active = Math.round(pos);
+      if (active !== philActive) {
+        philActive = active;
+        const idea = philosophyIdeas[active];
+        philLive.textContent = `${idea.num}: ${idea.title}. ${idea.desc}`;
+      }
+    }
+
+    // With Lenis: the wheel follows Lenis's already-smoothed scroll in the same frame -> perfectly in sync.
+    function syncPhilWheel() {
+      const pos = philPosition();
+      if (pos !== philCurrent) { philCurrent = pos; drawPhilWheel(pos); }
+    }
+
+    // Without Lenis: glide toward the scroll position each frame (frame-rate independent)
+    // so mouse-wheel "steps" still turn into continuous motion.
+    function tickPhilWheel(now) {
+      const target = philPosition();
+      const dt = philLastFrame ? Math.min(64, now - philLastFrame) : 16.7;
+      philLastFrame = now;
+      if (philCurrent === null || philReduceMotion) philCurrent = target;
+      else philCurrent += (target - philCurrent) * (1 - Math.pow(1 - PHIL_EASE, dt / 16.7));
+
+      if (Math.abs(target - philCurrent) < 0.0005) philCurrent = target;
+      drawPhilWheel(philCurrent);
+
+      if (philCurrent !== target) requestAnimationFrame(tickPhilWheel);
+      else { philRunning = false; philLastFrame = 0; }
+    }
+
+    function startPhilWheel() {
+      if (lenis) return syncPhilWheel();
+      if (!philRunning) {
+        philRunning = true;
+        requestAnimationFrame(tickPhilWheel);
+      }
+    }
+
+    if (lenis) window.afterScrollFrame.push(syncPhilWheel);
+    else window.addEventListener('scroll', startPhilWheel, { passive: true });
+    window.addEventListener('resize', () => { layoutPhilWheel(); startPhilWheel(); });
+    window.addEventListener('load', () => { measurePhilSection(); startPhilWheel(); });
+    // Page height can change as images/fonts load above the section; keep metrics fresh
+    new ResizeObserver(() => { measurePhilSection(); startPhilWheel(); }).observe(document.body);
+    layoutPhilWheel();
+    startPhilWheel();
+    document.fonts && document.fonts.ready.then(() => { layoutPhilWheel(); startPhilWheel(); });
 
     // Video Modal Handlers
     const modal = document.getElementById('video-modal');
