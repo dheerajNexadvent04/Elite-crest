@@ -1,0 +1,1584 @@
+[
+  {
+    "name": "Footer",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "Frame 2147238922",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Vector 360",
+            "type": "VECTOR"
+          },
+          {
+            "name": "Frame 2147238919",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Frame 2147238917",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238916",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "Frame 2147238915",
+                        "type": "FRAME",
+                        "children": [
+                          {
+                            "name": "CONTACT US",
+                            "type": "TEXT",
+                            "text": "CONTACT US"
+                          },
+                          {
+                            "name": "Interested in working together, trying our the pla",
+                            "type": "TEXT",
+                            "text": "Interested in working together, trying our the platform or simply learning more?"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Frame 2147238914",
+                        "type": "FRAME",
+                        "children": [
+                          {
+                            "name": "Connect With Us At",
+                            "type": "TEXT",
+                            "text": "Connect With Us At"
+                          },
+                          {
+                            "name": "Frame 2147238913",
+                            "type": "FRAME",
+                            "children": [
+                              {
+                                "name": "App",
+                                "type": "TEXT",
+                                "text": "hello@thelitecrest.ai"
+                              },
+                              {
+                                "name": "\u2197",
+                                "type": "TEXT",
+                                "text": "\u2197"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238918",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238906",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "ABOUT",
+                        "type": "TEXT",
+                        "text": "ABOUT"
+                      },
+                      {
+                        "name": "BECOME OUR GUEST",
+                        "type": "TEXT",
+                        "text": "BECOME OUR GUEST"
+                      },
+                      {
+                        "name": "OUR SPONSORS",
+                        "type": "TEXT",
+                        "text": "OUR SPONSORS"
+                      },
+                      {
+                        "name": "CONTACT US",
+                        "type": "TEXT",
+                        "text": "CONTACT US"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Frame 2147238912",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "image 253880",
+                        "type": "RECTANGLE",
+                        "fills": [
+                          {
+                            "type": "IMAGE",
+                            "ref": "3d3a574f406f5766313ace9002348fbd71b987fa"
+                          },
+                          {
+                            "type": "IMAGE",
+                            "ref": "43a7815dafcd18def78fe87171e12e93024c8752"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Frame 2147238911",
+                        "type": "FRAME",
+                        "children": [
+                          {
+                            "name": "Frame 2147238934",
+                            "type": "FRAME",
+                            "children": [
+                              {
+                                "name": "logos:youtube-icon",
+                                "type": "COMPONENT",
+                                "children": [
+                                  {
+                                    "name": "Vector",
+                                    "type": "VECTOR"
+                                  },
+                                  {
+                                    "name": "Vector",
+                                    "type": "VECTOR"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "selfhst:instagram",
+                                "type": "COMPONENT",
+                                "children": [
+                                  {
+                                    "name": "Vector",
+                                    "type": "VECTOR"
+                                  },
+                                  {
+                                    "name": "Vector",
+                                    "type": "VECTOR"
+                                  },
+                                  {
+                                    "name": "Vector",
+                                    "type": "VECTOR"
+                                  }
+                                ]
+                              },
+                              {
+                                "name": "logos:facebook",
+                                "type": "COMPONENT",
+                                "children": [
+                                  {
+                                    "name": "Vector",
+                                    "type": "VECTOR"
+                                  },
+                                  {
+                                    "name": "Vector",
+                                    "type": "VECTOR"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "name": "\u00a9 2026 The Elite Crest. All rights reserved",
+                            "type": "TEXT",
+                            "text": "\u00a9 2026 The Elite Crest. All rights reserved"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mail Section",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "image 253886",
+        "type": "RECTANGLE",
+        "fills": [
+          {
+            "type": "IMAGE",
+            "ref": "43a7815dafcd18def78fe87171e12e93024c8752"
+          }
+        ]
+      },
+      {
+        "name": "image 253887",
+        "type": "RECTANGLE",
+        "fills": [
+          {
+            "type": "IMAGE",
+            "ref": "43a7815dafcd18def78fe87171e12e93024c8752"
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238899",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "The next story,\u2028in your inbox.",
+            "type": "TEXT",
+            "text": "The next story,\u2028in your inbox."
+          },
+          {
+            "name": "Frame 2147238898",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Frame 2147238892",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Line 156",
+                    "type": "LINE"
+                  },
+                  {
+                    "name": "Email",
+                    "type": "TEXT",
+                    "text": "Email"
+                  },
+                  {
+                    "name": "Frame 2147238891",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "GET NEW EPISODES",
+                        "type": "TEXT",
+                        "text": "GET NEW EPISODES"
+                      },
+                      {
+                        "name": "akar-icons:arrow-right",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238897",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "akar-icons:instagram-fill",
+                    "type": "INSTANCE",
+                    "children": [
+                      {
+                        "name": "Vector",
+                        "type": "VECTOR"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "ant-design:youtube-filled",
+                    "type": "INSTANCE",
+                    "children": [
+                      {
+                        "name": "Vector",
+                        "type": "VECTOR"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "brandico:facebook-rect",
+                    "type": "INSTANCE",
+                    "children": [
+                      {
+                        "name": "Vector",
+                        "type": "VECTOR"
+                      }
+                    ]
+                  },
+                  {
+                    "name": "akar-icons:linkedin-box-fill",
+                    "type": "INSTANCE",
+                    "children": [
+                      {
+                        "name": "Vector",
+                        "type": "VECTOR"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Partner Section",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "image 253891",
+        "type": "RECTANGLE",
+        "fills": [
+          {
+            "type": "IMAGE",
+            "ref": "a3ab0b7bc84840dddfd6c08cadb91aecbd7d7075"
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238929",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Frame 2147238887",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Partner With Elite Crest",
+                "type": "TEXT",
+                "text": "Partner With Elite Crest"
+              },
+              {
+                "name": "Put your product on our podcast table.",
+                "type": "TEXT",
+                "text": "Put your product on our podcast table."
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238932",
+            "type": "INSTANCE",
+            "children": [
+              {
+                "name": "Frame 2147238845",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Contact Us",
+                    "type": "TEXT",
+                    "text": "Contact Us"
+                  },
+                  {
+                    "name": "akar-icons:arrow-right",
+                    "type": "INSTANCE",
+                    "children": [
+                      {
+                        "name": "Vector",
+                        "type": "VECTOR"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Become A Guest",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "Frame 2147238923",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Frame 2147238887",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Become a Guest",
+                "type": "TEXT",
+                "text": "Become a Guest"
+              },
+              {
+                "name": "Have a business story worth telling?",
+                "type": "TEXT",
+                "text": "Have a business story worth telling?"
+              }
+            ]
+          },
+          {
+            "name": "The Elite Crest talks to entrepreneurs and business owners from across India. If you\u2019ve built a business, tell us how: the first customer, the setbacks, and the decisions that were hard to make.",
+            "type": "TEXT",
+            "text": "The Elite Crest talks to entrepreneurs and business owners from across India. If you\u2019ve built a business, tell us how: the first customer, the setbacks, and the decisions that were hard to make."
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238886",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Frame 2147238857",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "WHO CAN APPLY",
+                "type": "TEXT",
+                "text": "WHO CAN APPLY"
+              },
+              {
+                "name": "Startup founder Family business owners Established business owners",
+                "type": "TEXT",
+                "text": "Startup founder\nFamily business owners\nEstablished business owners"
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238856",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "What to share in your story",
+                "type": "TEXT",
+                "text": "What to share in your story"
+              },
+              {
+                "name": "How you got your first customer A failure and what you did next A tough decision you had to make.",
+                "type": "TEXT",
+                "text": "How you got your first customer\nA failure and what you did next\nA tough decision you had to make."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238877",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Frame 2147238879",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Full name*",
+                "type": "TEXT",
+                "text": "Full name*"
+              },
+              {
+                "name": "Frame 2147238878",
+                "type": "FRAME",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238881",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Phone number*",
+                "type": "TEXT",
+                "text": "Phone number*"
+              },
+              {
+                "name": "Frame 2147238878",
+                "type": "FRAME",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238883",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Industry*",
+                "type": "TEXT",
+                "text": "Industry*"
+              },
+              {
+                "name": "Frame 2147238878",
+                "type": "FRAME",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238885",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Your story in short",
+                "type": "TEXT",
+                "text": "Your story in short"
+              },
+              {
+                "name": "Frame 2147238878",
+                "type": "FRAME",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238880",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Mail*",
+                "type": "TEXT",
+                "text": "Mail*"
+              },
+              {
+                "name": "Frame 2147238878",
+                "type": "FRAME",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238882",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Business name*",
+                "type": "TEXT",
+                "text": "Business name*"
+              },
+              {
+                "name": "Frame 2147238878",
+                "type": "FRAME",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238884",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Which describes you?*",
+                "type": "TEXT",
+                "text": "Which describes you?*"
+              },
+              {
+                "name": "Frame 2147238878",
+                "type": "FRAME",
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238931",
+            "type": "INSTANCE",
+            "children": [
+              {
+                "name": "SUBMIT",
+                "type": "TEXT",
+                "text": "SUBMIT"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Philosophy Section",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "image 253892",
+        "type": "RECTANGLE",
+        "fills": [
+          {
+            "type": "IMAGE",
+            "ref": "41f3c119c7da123141a54da7a27c9b2a8b36d3f4"
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238875",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "The Philosophy Behind Elite Crest",
+            "type": "TEXT",
+            "text": "The Philosophy Behind Elite Crest"
+          },
+          {
+            "name": "FIVE IDEAS EVERY CONVERSATION IS BUILT AROUND.",
+            "type": "TEXT",
+            "text": "FIVE IDEAS EVERY CONVERSATION IS BUILT AROUND."
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238874",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Vector 359",
+            "type": "VECTOR"
+          },
+          {
+            "name": "BEYOND THE SUCCESs STORY",
+            "type": "TEXT",
+            "text": "BEYOND THE SUCCESs\nSTORY"
+          },
+          {
+            "name": "The polished success story is only the last chapter. We go back to how the business was actually built.",
+            "type": "TEXT",
+            "text": "The polished success story is only the last chapter. We go back to how the business was actually built."
+          },
+          {
+            "name": "Frame 2147238873",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Frame 2147238872",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "01",
+                    "type": "TEXT",
+                    "text": "01"
+                  }
+                ]
+              },
+              {
+                "name": "Arrow 7",
+                "type": "VECTOR"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Reels Section",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "Beyond The Conversation",
+        "type": "TEXT",
+        "text": "Beyond The Conversation"
+      },
+      {
+        "name": "Frame 2147238933",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Frame 2147238863",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Screenshot 2026-11-17 at 3.37.05\u202fPM 1",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "f2bebc8338f4f53e422c75b7f02f6a70f420378b"
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238932",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238931",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "akar-icons:play",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "bi:volume-up-fill",
+                        "type": "COMPONENT",
+                        "children": [
+                          {
+                            "name": "Group",
+                            "type": "GROUP",
+                            "children": [
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Group 2",
+                    "type": "GROUP",
+                    "children": [
+                      {
+                        "name": "Rectangle 5",
+                        "type": "RECTANGLE"
+                      },
+                      {
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238928",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Screenshot 2026-11-17 at 3.37.05\u202fPM 1",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "f2bebc8338f4f53e422c75b7f02f6a70f420378b"
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238932",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238931",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "akar-icons:play",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "bi:volume-up-fill",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Group",
+                            "type": "GROUP",
+                            "children": [
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Group 2",
+                    "type": "GROUP",
+                    "children": [
+                      {
+                        "name": "Rectangle 5",
+                        "type": "RECTANGLE"
+                      },
+                      {
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238865",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Screenshot 2026-11-17 at 3.36.53\u202fPM 1",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "39b9d29e5fd1154357cd418c4cce36ba02776d04"
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238932",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238931",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "akar-icons:play",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "bi:volume-up-fill",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Group",
+                            "type": "GROUP",
+                            "children": [
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Group 2",
+                    "type": "GROUP",
+                    "children": [
+                      {
+                        "name": "Rectangle 5",
+                        "type": "RECTANGLE"
+                      },
+                      {
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238929",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Screenshot 2026-11-17 at 3.36.53\u202fPM 1",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "39b9d29e5fd1154357cd418c4cce36ba02776d04"
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238932",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238931",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "akar-icons:play",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "bi:volume-up-fill",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Group",
+                            "type": "GROUP",
+                            "children": [
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Group 2",
+                    "type": "GROUP",
+                    "children": [
+                      {
+                        "name": "Rectangle 5",
+                        "type": "RECTANGLE"
+                      },
+                      {
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238864",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Screenshot 2026-11-17 at 3.39.53\u202fPM 1",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "db1fad316df72ed4a32a5e566f450c6bd5a9d076"
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238932",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238931",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "akar-icons:play",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "bi:volume-up-fill",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Group",
+                            "type": "GROUP",
+                            "children": [
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Group 2",
+                    "type": "GROUP",
+                    "children": [
+                      {
+                        "name": "Rectangle 5",
+                        "type": "RECTANGLE"
+                      },
+                      {
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238930",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Screenshot 2026-11-17 at 3.39.53\u202fPM 1",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "db1fad316df72ed4a32a5e566f450c6bd5a9d076"
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238932",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238931",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "akar-icons:play",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "bi:volume-up-fill",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Group",
+                            "type": "GROUP",
+                            "children": [
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Group 2",
+                    "type": "GROUP",
+                    "children": [
+                      {
+                        "name": "Rectangle 5",
+                        "type": "RECTANGLE"
+                      },
+                      {
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238866",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Screenshot 2026-11-17 at 3.40.13\u202fPM 1",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "cdc052d3d7173088873016d9dd8cb4c222a74500"
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238932",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238931",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "akar-icons:play",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "bi:volume-up-fill",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Group",
+                            "type": "GROUP",
+                            "children": [
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Group 2",
+                    "type": "GROUP",
+                    "children": [
+                      {
+                        "name": "Rectangle 5",
+                        "type": "RECTANGLE"
+                      },
+                      {
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238931",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Screenshot 2026-11-17 at 3.40.13\u202fPM 1",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "cdc052d3d7173088873016d9dd8cb4c222a74500"
+                  }
+                ]
+              },
+              {
+                "name": "Frame 2147238932",
+                "type": "FRAME",
+                "children": [
+                  {
+                    "name": "Frame 2147238931",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "akar-icons:play",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "bi:volume-up-fill",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Group",
+                            "type": "GROUP",
+                            "children": [
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              },
+                              {
+                                "name": "Vector",
+                                "type": "VECTOR"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Group 2",
+                    "type": "GROUP",
+                    "children": [
+                      {
+                        "name": "Rectangle 5",
+                        "type": "RECTANGLE"
+                      },
+                      {
+                        "name": "Rectangle 6",
+                        "type": "RECTANGLE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Meet The Host",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "Frame 2147238858",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Frame 2147238857",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "THE APPROACH",
+                "type": "TEXT",
+                "text": "THE APPROACH"
+              },
+              {
+                "name": "First customer, failures, tough decisions. What it really took to build the business.",
+                "type": "TEXT",
+                "text": "First customer, failures, tough decisions. What it really took to build the business."
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238856",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "WHO IT\u2019S FOR",
+                "type": "TEXT",
+                "text": "WHO IT\u2019S FOR"
+              },
+              {
+                "name": "Founders, family business owners, and anyone who wants to start one.",
+                "type": "TEXT",
+                "text": "Founders, family business owners, and anyone who wants to start one."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238860",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Sanjay Doshi is the host of The Elite Crest, where he sits down with entrepreneurs and business owners from across India. His conversations go past the polished success story to the first customer, the biggest challenges, the failures, and the decisions that were hard to make.",
+            "type": "TEXT",
+            "text": "Sanjay Doshi is the host of The Elite Crest, where he sits down with entrepreneurs and business owners from across India. His conversations go past the polished success story to the first customer, the biggest challenges, the failures, and the decisions that were hard to make."
+          },
+          {
+            "name": "meet the host",
+            "type": "TEXT",
+            "text": "meet the host"
+          },
+          {
+            "name": "Sanjay Doshi",
+            "type": "TEXT",
+            "text": "Sanjay Doshi"
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238859",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Screenshot 2026-11-17 at 4.59.33\u202fPM 1",
+            "type": "RECTANGLE",
+            "fills": [
+              {
+                "type": "IMAGE",
+                "ref": "189760a0bc3c6e3e86a53aa3158407405fa9e841"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Featured Episodes",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "Frame 2147238854",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Featured episodes",
+            "type": "TEXT",
+            "text": "Featured episodes"
+          },
+          {
+            "name": "checkout the Episodes Available On the Youtube",
+            "type": "TEXT",
+            "text": "checkout the Episodes\nAvailable On the Youtube"
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238853",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Frame 2147238850",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "image 253886",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "3672c4307973dcfd43c9682b3176030adfa538c3"
+                  }
+                ]
+              },
+              {
+                "name": "What it Takes to Build a Hospitality Empire",
+                "type": "TEXT",
+                "text": "What it Takes to Build a Hospitality Empire"
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238851",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "image 253887",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "6a8da30032e1398e1b109ec12ad0973560bac966"
+                  }
+                ]
+              },
+              {
+                "name": "The Untold Journey of Entrepreneurship",
+                "type": "TEXT",
+                "text": "The Untold Journey of Entrepreneurship"
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238852",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "image 253888",
+                "type": "RECTANGLE",
+                "fills": [
+                  {
+                    "type": "IMAGE",
+                    "ref": "6e404de92b7186f5584bbabd7d10597aa43694eb"
+                  }
+                ]
+              },
+              {
+                "name": "The Truth About Building a Business From Scratch",
+                "type": "TEXT",
+                "text": "The Truth About Building a Business From Scratch"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Hero Section",
+    "type": "FRAME",
+    "children": [
+      {
+        "name": "image 253885",
+        "type": "RECTANGLE",
+        "fills": [
+          {
+            "type": "IMAGE",
+            "ref": "26c3453b66e1d39bf0feb2bce7ee479faf9eca94"
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238842",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "LOGO",
+            "type": "RECTANGLE",
+            "fills": [
+              {
+                "type": "IMAGE",
+                "ref": "3d3a574f406f5766313ace9002348fbd71b987fa"
+              },
+              {
+                "type": "IMAGE",
+                "ref": "43a7815dafcd18def78fe87171e12e93024c8752"
+              }
+            ]
+          },
+          {
+            "name": "Frame 2147238843",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "HOME",
+                "type": "TEXT",
+                "text": "HOME"
+              },
+              {
+                "name": "ABOUT",
+                "type": "TEXT",
+                "text": "ABOUT"
+              },
+              {
+                "name": "BECOME OUR GUEST",
+                "type": "TEXT",
+                "text": "BECOME OUR GUEST"
+              },
+              {
+                "name": "OUR SPONSORS",
+                "type": "TEXT",
+                "text": "OUR SPONSORS"
+              },
+              {
+                "name": "CONTACT US",
+                "type": "TEXT",
+                "text": "CONTACT US"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "image 253883",
+        "type": "RECTANGLE",
+        "fills": [
+          {
+            "type": "IMAGE",
+            "ref": "3d3a574f406f5766313ace9002348fbd71b987fa"
+          },
+          {
+            "type": "IMAGE",
+            "ref": "43a7815dafcd18def78fe87171e12e93024c8752"
+          }
+        ]
+      },
+      {
+        "name": "Frame 2147238847",
+        "type": "FRAME",
+        "children": [
+          {
+            "name": "Real stories of Indian entrepreneurs, beyond the success headlines.",
+            "type": "TEXT",
+            "text": "Real stories of Indian entrepreneurs, beyond the success headlines."
+          },
+          {
+            "name": "Frame 2147238846",
+            "type": "FRAME",
+            "children": [
+              {
+                "name": "Host Sanjay Doshi sits down with entrepreneurs and business owners across India to talk about the first customer, the biggest challenges, the failures, and the decisions that were hard to make.",
+                "type": "TEXT",
+                "text": "Host Sanjay Doshi sits down with entrepreneurs and business owners across India to talk about the first customer, the biggest challenges, the failures, and the decisions that were hard to make."
+              },
+              {
+                "name": "Frame 2147238931",
+                "type": "INSTANCE",
+                "children": [
+                  {
+                    "name": "Frame 2147238845",
+                    "type": "FRAME",
+                    "children": [
+                      {
+                        "name": "ant-design:youtube-filled",
+                        "type": "INSTANCE",
+                        "children": [
+                          {
+                            "name": "Vector",
+                            "type": "VECTOR"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "WATCH ON YOUTUBE",
+                        "type": "TEXT",
+                        "text": "WATCH ON YOUTUBE"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

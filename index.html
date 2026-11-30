@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Elite Crest | Real Stories of Indian Entrepreneurs</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/logo-cropped.png" />
+
+  <!-- Google Fonts: Anton SC, Chivo Mono, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Chivo+Mono:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            anton: ['"Anton SC"', 'Anton', 'sans-serif'],
+            mono: ['"Chivo Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              dark: '#080808',
+              surface: '#111111',
+              card: '#161616',
+              border: '#2a2a2a',
+              muted: '#9a9a9a',
+              red: '#ff0000',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b3b3b;
+    }
+
+    /* Glass Panels */
+    .glass-card {
+      background: rgba(18, 18, 18, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glow-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glow-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.8), 0 0 20px 2px rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Red highlight text */
+    .text-gradient {
+      background: linear-gradient(180deg, #FFFFFF 0%, #B5B5B5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="bg-[#080808] text-white font-poppins selection:bg-red-600 selection:text-white antialiased overflow-x-hidden">
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 bg-[#080808]/40 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <img src="./assets/logo-cropped.png" alt="The Elite Crest" class="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 xl:gap-11">
+        <a href="#home" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">HOME</a>
+        <a href="#about" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">ABOUT</a>
+        <a href="#become-a-guest" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">BECOME OUR GUEST</a>
+        <a href="#sponsors" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">OUR SPONSORS</a>
+        <a href="#contact" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">CONTACT US</a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-toggle" class="lg:hidden text-white p-2 focus:outline-none" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0c0c0c] border-b border-white/10 px-6 py-6 space-y-4">
+      <a href="#home" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2 border-b border-white/5">HOME</a>
+      <a href="#about" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2 border-b border-white/5">ABOUT</a>
+      <a href="#become-a-guest" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2 border-b border-white/5">BECOME OUR GUEST</a>
+      <a href="#sponsors" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2 border-b border-white/5">OUR SPONSORS</a>
+      <a href="#contact" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2">CONTACT US</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="relative min-h-[773px] lg:h-[820px] flex items-center pt-24 pb-16 overflow-hidden">
+    <!-- Studio Background Image with Figma exact overlay -->
+    <div class="absolute inset-0 z-0">
+      <img src="./assets/hero-bg.png" alt="Elite Crest Studio" class="w-full h-full object-cover object-center opacity-70" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/80"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#080808] via-transparent to-[#080808]/70"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8">
+      <!-- Left Column: Big Brand Display Title -->
+      <div class="lg:col-span-6 space-y-0">
+        <h1 class="font-anton uppercase tracking-tight text-white leading-[0.88] select-none text-[68px] sm:text-[90px] md:text-[110px] xl:text-[124px]">
+          <span class="text-3xl sm:text-4xl md:text-5xl font-poppins font-light lowercase tracking-normal block mb-1">the</span>
+          elite<br/>
+          Crest
+        </h1>
+      </div>
+
+      <!-- Right Column: Tagline, Bio & YouTube CTA -->
+      <div class="lg:col-span-6 lg:pl-10 space-y-6 max-w-xl">
+        <h2 class="text-xl sm:text-2xl md:text-[22px] font-semibold text-white leading-snug">
+          Real stories of Indian entrepreneurs, beyond the success headlines.
+        </h2>
+        <p class="text-sm sm:text-base text-[#b0b0b0] font-normal leading-relaxed">
+          Host Sanjay Doshi sits down with entrepreneurs and business owners across India to talk about the first customer, the biggest challenges, the failures, and the decisions that were hard to make.
+        </p>
+        
+        <!-- CTA Button -->
+        <div class="pt-2">
+          <button onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="inline-flex items-center gap-3 bg-white text-black px-6 py-3.5 rounded-md font-poppins font-semibold text-xs tracking-[0.14em] uppercase transition-all duration-300 hover:bg-[#eaeaea] hover:scale-105 shadow-lg shadow-black/40 group">
+            <svg class="w-5 h-5 text-red-600 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>WATCH ON YOUTUBE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED EPISODES ================= -->
+  <section id="episodes" class="py-24 bg-[#080808] relative">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <!-- Section Header -->
+      <div class="text-center space-y-3 mb-16">
+        <span class="font-mono text-xs sm:text-sm tracking-[0.3em] uppercase text-[#888888]">FEATURED EPISODES</span>
+        <h2 class="font-mono text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide uppercase text-white max-w-3xl mx-auto leading-tight">
+          CHECKOUT THE EPISODES<br/>AVAILABLE ON THE YOUTUBE
+        </h2>
+      </div>
+
+      <!-- Episodes Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Episode 1 -->
+        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg aspect-video bg-[#121212] border border-white/10 glow-hover">
+            <img src="./assets/episode-1.png" alt="What it Takes to Build a Hospitality Empire" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110">
+                <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
+          </div>
+          <h3 class="mt-4 text-base sm:text-lg font-medium text-[#f0f0f0] group-hover:text-white transition-colors">
+            What it Takes to Build a Hospitality Empire
+          </h3>
+        </div>
+
+        <!-- Episode 2 -->
+        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg aspect-video bg-[#121212] border border-white/10 glow-hover">
+            <img src="./assets/episode-2.png" alt="The Untold Journey of Entrepreneurship" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110">
+                <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
+          </div>
+          <h3 class="mt-4 text-base sm:text-lg font-medium text-[#f0f0f0] group-hover:text-white transition-colors">
+            The Untold Journey of Entrepreneurship
+          </h3>
+        </div>
+
+        <!-- Episode 3 -->
+        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
+          <div class="relative overflow-hidden rounded-lg aspect-video bg-[#121212] border border-white/10 glow-hover">
+            <img src="./assets/episode-3.png" alt="The Truth About Building a Business From Scratch" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+              <div class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110">
+                <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
+          </div>
+          <h3 class="mt-4 text-base sm:text-lg font-medium text-[#f0f0f0] group-hover:text-white transition-colors">
+            The Truth About Building a Business From Scratch
+          </h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEET THE HOST ================= -->
+  <section id="about" class="py-24 bg-[#0a0a0a] border-y border-white/5 relative overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Column: Host Details -->
+      <div class="lg:col-span-7 space-y-8">
+        <div class="space-y-2">
+          <span class="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#888888]">MEET THE HOST</span>
+          <h2 class="font-anton text-5xl sm:text-6xl md:text-7xl lg:text-[80px] uppercase tracking-tight text-white leading-none">
+            SANJAY DOSHI
+          </h2>
+        </div>
+
+        <p class="text-base sm:text-lg text-[#c5c5c5] leading-relaxed max-w-2xl font-light">
+          Sanjay Doshi is the host of The Elite Crest, where he sits down with entrepreneurs and business owners from across India. His conversations go past the polished success story to the first customer, the biggest challenges, the failures, and the decisions that were hard to make.
+        </p>
+
+        <!-- Two Information Feature Blocks -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4">
+          <div class="border-l-2 border-white/20 pl-6 space-y-2">
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#888888] block">THE APPROACH</span>
+            <p class="text-sm text-[#dedede] leading-relaxed">
+              First customer, failures, tough decisions. What it really took to build the business.
+            </p>
+          </div>
+          <div class="border-l-2 border-white/20 pl-6 space-y-2">
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#888888] block">WHO IT'S FOR</span>
+            <p class="text-sm text-[#dedede] leading-relaxed">
+              Founders, family business owners, and anyone who wants to start one.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Host Photo -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="relative w-full max-w-[460px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#141414]">
+          <img src="./assets/host-sanjay.png" alt="Sanjay Doshi - Host of The Elite Crest" class="w-full h-auto object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REELS SECTION ================= -->
+  <section class="py-24 bg-[#080808]">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="text-center mb-14">
+        <h2 class="font-mono text-sm sm:text-base tracking-[0.3em] uppercase text-[#9e9e9e]">
+          BEYOND THE CONVERSATION
+        </h2>
+      </div>
+
+      <!-- 4 Vertical Reels -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <!-- Reel 1 -->
+        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
+          <div class="relative aspect-[9/14] rounded-xl overflow-hidden border border-white/10 bg-[#121212] glow-hover">
+            <img src="./assets/reel-1.png" alt="Elite Crest Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <span class="text-xs font-mono text-white/80 bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm">Shorts</span>
+              <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
+                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 2 -->
+        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
+          <div class="relative aspect-[9/14] rounded-xl overflow-hidden border border-white/10 bg-[#121212] glow-hover">
+            <img src="./assets/reel-2.png" alt="Elite Crest Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <span class="text-xs font-mono text-white/80 bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm">Shorts</span>
+              <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
+                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 3 -->
+        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
+          <div class="relative aspect-[9/14] rounded-xl overflow-hidden border border-white/10 bg-[#121212] glow-hover">
+            <img src="./assets/reel-3.png" alt="Elite Crest Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <span class="text-xs font-mono text-white/80 bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm">Shorts</span>
+              <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
+                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 4 -->
+        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
+          <div class="relative aspect-[9/14] rounded-xl overflow-hidden border border-white/10 bg-[#121212] glow-hover">
+            <img src="./assets/reel-4.png" alt="Elite Crest Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <span class="text-xs font-mono text-white/80 bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm">Shorts</span>
+              <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
+                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHILOSOPHY SECTION ================= -->
+  <section id="philosophy" class="relative py-28 overflow-hidden">
+    <!-- Dark Studio Ambiance Background -->
+    <div class="absolute inset-0 z-0">
+      <img src="./assets/philosophy-bg.png" alt="The Philosophy Background" class="w-full h-full object-cover opacity-35" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 text-center">
+      <!-- Headers -->
+      <div class="space-y-3 mb-16">
+        <h2 class="font-mono text-2xl sm:text-3xl md:text-4xl font-semibold uppercase tracking-wider text-white">
+          THE PHILOSOPHY BEHIND ELITE CREST
+        </h2>
+        <p class="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#a0a0a0]">
+          FIVE IDEAS EVERY CONVERSATION IS BUILT AROUND.
+        </p>
+      </div>
+
+      <!-- Interactive 5-step Navigation Dots/Buttons -->
+      <div class="flex items-center justify-center gap-3 sm:gap-6 mb-12">
+        <button onclick="setPhilosophy(0)" id="phil-btn-0" class="phil-btn px-4 py-2 rounded-full border border-white bg-white text-black font-mono text-xs sm:text-sm font-bold transition-all duration-300">01</button>
+        <button onclick="setPhilosophy(1)" id="phil-btn-1" class="phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white">02</button>
+        <button onclick="setPhilosophy(2)" id="phil-btn-2" class="phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white">03</button>
+        <button onclick="setPhilosophy(3)" id="phil-btn-3" class="phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white">04</button>
+        <button onclick="setPhilosophy(4)" id="phil-btn-4" class="phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white">05</button>
+      </div>
+
+      <!-- Center Arched Feature Card (Figma style) -->
+      <div class="relative max-w-3xl mx-auto pt-10 pb-16 px-8 rounded-t-[180px] sm:rounded-t-[240px] border-t border-x border-white/20 bg-gradient-to-b from-white/10 to-transparent backdrop-blur-md">
+        <!-- Number Badge -->
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-white/30 bg-[#080808] text-white font-mono text-lg font-bold mb-6 shadow-xl">
+          <span id="phil-badge">01</span>
+        </div>
+
+        <div id="phil-content" class="transition-opacity duration-300 space-y-4">
+          <h3 id="phil-title" class="font-mono text-xl sm:text-2xl md:text-3xl font-bold tracking-wide uppercase text-white">
+            BEYOND THE SUCCESS STORY
+          </h3>
+          <p id="phil-desc" class="text-sm sm:text-base text-[#c0c0c0] max-w-xl mx-auto leading-relaxed">
+            The polished success story is only the last chapter. We go back to how the business was actually built.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BECOME A GUEST SECTION ================= -->
+  <section id="become-a-guest" class="py-24 bg-[#0a0a0a] border-t border-white/5 relative">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Left Column: Story Details & Guidelines -->
+      <div class="lg:col-span-6 space-y-8">
+        <div class="space-y-3">
+          <span class="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#888888]">Become a Guest</span>
+          <h2 class="font-mono text-2xl sm:text-3xl md:text-4xl font-semibold uppercase text-white leading-tight">
+            Have a business story worth telling?
+          </h2>
+        </div>
+
+        <p class="text-sm sm:text-base text-[#b0b0b0] leading-relaxed">
+          The Elite Crest talks to entrepreneurs and business owners from across India. If you’ve built a business, tell us how: the first customer, the setbacks, and the decisions that were hard to make.
+        </p>
+
+        <div class="space-y-6 pt-2">
+          <!-- Who Can Apply -->
+          <div class="space-y-2">
+            <h3 class="font-mono text-xs tracking-[0.25em] uppercase text-white font-semibold">WHO CAN APPLY</h3>
+            <ul class="text-sm text-[#b0b0b0] space-y-1.5 list-disc list-inside">
+              <li>Startup founder</li>
+              <li>Family business owners</li>
+              <li>Established business owners</li>
+            </ul>
+          </div>
+
+          <!-- What to share -->
+          <div class="space-y-2">
+            <h3 class="font-mono text-xs tracking-[0.25em] uppercase text-white font-semibold">What to share in your story</h3>
+            <ul class="text-sm text-[#b0b0b0] space-y-1.5 list-disc list-inside">
+              <li>How you got your first customer</li>
+              <li>A failure and what you did next</li>
+              <li>A tough decision you had to make</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Guest Form -->
+      <div class="lg:col-span-6">
+        <form id="guest-form" class="glass-card p-8 sm:p-10 rounded-2xl border border-white/10 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Full Name -->
+            <div class="space-y-2">
+              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Full name*</label>
+              <input type="text" required placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
+            </div>
+
+            <!-- Mail -->
+            <div class="space-y-2">
+              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Mail*</label>
+              <input type="email" required placeholder="john@example.com" class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
+            </div>
+
+            <!-- Phone Number -->
+            <div class="space-y-2">
+              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Phone number*</label>
+              <input type="tel" required placeholder="+91 98765 43210" class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
+            </div>
+
+            <!-- Business Name -->
+            <div class="space-y-2">
+              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Business name*</label>
+              <input type="text" required placeholder="Your Company Ltd" class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
+            </div>
+
+            <!-- Industry -->
+            <div class="space-y-2">
+              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Industry*</label>
+              <input type="text" required placeholder="Hospitality, Tech, Retail..." class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
+            </div>
+
+            <!-- Which describes you? -->
+            <div class="space-y-2">
+              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Which describes you?*</label>
+              <select required class="w-full bg-[#161616] border border-white/10 rounded-md px-4 py-3 text-sm text-white focus:outline-none focus:border-white transition-colors">
+                <option value="">Select option</option>
+                <option value="startup">Startup Founder</option>
+                <option value="family">Family Business Owner</option>
+                <option value="established">Established Business Owner</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Story in Short -->
+          <div class="space-y-2">
+            <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Your story in short</label>
+            <textarea rows="4" placeholder="Briefly describe your milestones, key challenges, and turning points..." class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-white text-black font-semibold text-xs font-mono uppercase tracking-[0.2em] rounded hover:bg-neutral-200 transition-colors duration-200">
+            SUBMIT
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTNER SECTION ================= -->
+  <section id="sponsors" class="relative py-32 flex items-center justify-center overflow-hidden">
+    <!-- Partner Background -->
+    <div class="absolute inset-0 z-0">
+      <img src="./assets/partner-bg.png" alt="Podcast Table Partnership" class="w-full h-full object-cover opacity-60" />
+      <div class="absolute inset-0 bg-black/60"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 text-center space-y-6">
+      <h2 class="font-anton text-4xl sm:text-5xl md:text-6xl uppercase tracking-wider text-white">
+        Partner With Elite Crest
+      </h2>
+      <p class="font-mono text-sm sm:text-base tracking-[0.2em] uppercase text-[#dedede]">
+        Put your product on our podcast table.
+      </p>
+
+      <div class="pt-4">
+        <a href="#contact" class="inline-flex items-center gap-2 bg-white text-black px-8 py-3.5 rounded font-poppins font-semibold text-xs tracking-[0.16em] uppercase hover:bg-neutral-200 transition-all duration-200">
+          <span>Contact Us</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER SECTION ================= -->
+  <section class="py-24 bg-[#080808] border-t border-white/5 relative overflow-hidden">
+    <!-- Soundwaves flanking the section -->
+    <div class="absolute left-0 top-1/2 -translate-y-1/2 opacity-20 pointer-events-none hidden md:block">
+      <img src="./assets/svgs/soundwave-mail-1.svg" alt="" class="w-48 h-auto" />
+    </div>
+    <div class="absolute right-0 top-1/2 -translate-y-1/2 opacity-20 pointer-events-none hidden md:block">
+      <img src="./assets/svgs/soundwave-mail-2.svg" alt="" class="w-48 h-auto" />
+    </div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center space-y-8">
+      <h2 class="font-anton text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-white leading-tight">
+        The next story,<br/>in your inbox.
+      </h2>
+
+      <!-- Email Subscription Form -->
+      <form id="newsletter-form" class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto">
+        <input type="email" required placeholder="Enter your email" class="w-full sm:flex-1 bg-white/5 border border-white/20 rounded px-5 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors" />
+        <button type="submit" class="w-full sm:w-auto whitespace-nowrap bg-white text-black px-6 py-3.5 rounded font-mono font-bold text-xs uppercase tracking-[0.15em] hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2">
+          <span>GET NEW EPISODES</span>
+          <span>➔</span>
+        </button>
+      </form>
+
+      <!-- Social Links -->
+      <div class="flex items-center justify-center gap-6 pt-4 text-white/60">
+        <a href="https://instagram.com" target="_blank" rel="noreferrer" class="hover:text-white transition-colors" aria-label="Instagram">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noreferrer" class="hover:text-white transition-colors" aria-label="YouTube">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noreferrer" class="hover:text-white transition-colors" aria-label="Facebook">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="hover:text-white transition-colors" aria-label="LinkedIn">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="contact" class="bg-[#060606] border-t border-white/5 pt-20 pb-12 relative overflow-hidden">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        <!-- Contact CTA -->
+        <div class="lg:col-span-7 space-y-4">
+          <span class="font-mono text-xs tracking-[0.25em] uppercase text-[#888888]">CONTACT US</span>
+          <h3 class="text-2xl sm:text-3xl font-light text-white max-w-lg leading-snug">
+            Interested in working together, trying out the platform or simply learning more?
+          </h3>
+          <div class="pt-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-[#888888] block mb-1">Connect With Us At</span>
+            <a href="mailto:hello@thelitecrest.ai" class="inline-flex items-center gap-2 text-xl sm:text-2xl font-mono text-white hover:text-red-500 transition-colors">
+              <span>hello@thelitecrest.ai</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div class="flex flex-wrap gap-8 text-xs font-mono uppercase tracking-[0.2em] text-[#d1d1d1]">
+            <a href="#about" class="hover:text-white transition-colors">ABOUT</a>
+            <a href="#become-a-guest" class="hover:text-white transition-colors">BECOME OUR GUEST</a>
+            <a href="#sponsors" class="hover:text-white transition-colors">OUR SPONSORS</a>
+            <a href="#contact" class="hover:text-white transition-colors">CONTACT US</a>
+          </div>
+          
+          <div class="pt-8 flex items-center justify-between">
+            <!-- Footer Logo -->
+            <img src="./assets/logo-cropped.png" alt="The Elite Crest" class="h-10 w-auto object-contain opacity-90" />
+            
+            <!-- Socials -->
+            <div class="flex items-center gap-4 text-white/60">
+              <a href="https://youtube.com" target="_blank" rel="noreferrer" class="hover:text-red-500 transition-colors" aria-label="YouTube">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" class="hover:text-pink-500 transition-colors" aria-label="Instagram">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" class="hover:text-blue-500 transition-colors" aria-label="Facebook">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#666666]">
+        <p>© 2026 The Elite Crest. All rights reserved.</p>
+        <p class="mt-2 sm:mt-0">Designed & Developed from Figma</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= VIDEO MODAL ================= -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
+      <button onclick="closeVideoModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors" aria-label="Close modal">
+        ✕
+      </button>
+      <div class="relative aspect-video">
+        <iframe id="modal-iframe" class="w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-white text-black px-6 py-3.5 rounded-lg shadow-2xl font-medium text-sm flex items-center gap-3">
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    // Mobile Drawer Toggle
+    const mobileBtn = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Navbar Scroll Background effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add('bg-[#080808]/95', 'shadow-2xl');
+        navbar.classList.remove('bg-[#080808]/40', 'py-5');
+        navbar.classList.add('py-3');
+      } else {
+        navbar.classList.remove('bg-[#080808]/95', 'shadow-2xl', 'py-3');
+        navbar.classList.add('bg-[#080808]/40', 'py-5');
+      }
+    });
+
+    // Philosophy 5 Ideas Data
+    const philosophyIdeas = [
+      {
+        num: '01',
+        title: 'BEYOND THE SUCCESS STORY',
+        desc: 'The polished success story is only the last chapter. We go back to how the business was actually built.'
+      },
+      {
+        num: '02',
+        title: 'THE FIRST CUSTOMER',
+        desc: 'Before scale, before funding, before fame: the gritty story of finding and closing the first real believer.'
+      },
+      {
+        num: '03',
+        title: 'FAILURE AS A FILTER',
+        desc: 'The catastrophic mistakes, lost contracts, and near-bankruptcies that forge true entrepreneurial grit.'
+      },
+      {
+        num: '04',
+        title: 'THE TOUGH DECISIONS',
+        desc: 'Letting go of co-founders, pivoting under pressure, and the sleepless nights nobody posts on LinkedIn.'
+      },
+      {
+        num: '05',
+        title: 'BUILDING TO ENDURE',
+        desc: 'Principles of sustainable growth, generational wealth, and Indian business values that stand the test of time.'
+      }
+    ];
+
+    function setPhilosophy(index) {
+      const idea = philosophyIdeas[index];
+      const content = document.getElementById('phil-content');
+      const badge = document.getElementById('phil-badge');
+      const title = document.getElementById('phil-title');
+      const desc = document.getElementById('phil-desc');
+
+      // Update button styles
+      for (let i = 0; i < 5; i++) {
+        const btn = document.getElementById(`phil-btn-${i}`);
+        if (i === index) {
+          btn.className = 'phil-btn px-4 py-2 rounded-full border border-white bg-white text-black font-mono text-xs sm:text-sm font-bold transition-all duration-300';
+        } else {
+          btn.className = 'phil-btn px-4 py-2 rounded-full border border-white/20 bg-black/60 text-white font-mono text-xs sm:text-sm transition-all duration-300 hover:border-white';
+        }
+      }
+
+      // Smooth fade transition
+      content.style.opacity = '0';
+      setTimeout(() => {
+        badge.innerText = idea.num;
+        title.innerText = idea.title;
+        desc.innerText = idea.desc;
+        content.style.opacity = '1';
+      }, 200);
+    }
+
+    // Video Modal Handlers
+    const modal = document.getElementById('video-modal');
+    const iframe = document.getElementById('modal-iframe');
+
+    function openVideoModal(url) {
+      iframe.src = url + "?autoplay=1";
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVideoModal() {
+      iframe.src = "";
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeVideoModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeVideoModal();
+      }
+    });
+
+    // Toast helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.innerText = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+
+    // Form handlers
+    document.getElementById('guest-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Thank you! Your application has been received. We will get in touch shortly.');
+      e.target.reset();
+    });
+
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Subscribed! You will receive new episode alerts directly in your inbox.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
