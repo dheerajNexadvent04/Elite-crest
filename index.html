@@ -257,6 +257,21 @@
     /* No-animation fallback (reduced motion / no JS hook): a normal, unpinned section */
     #newsletter.nl-static { height: auto; }
     #newsletter.nl-static .nl-stage { position: relative; height: auto; padding-top: 100px; }
+    /* Footer arc: true circle (diameter 2.7x the width => same curve as the Figma dome at 1440px) */
+    .footer-dome {
+      position: absolute; top: 0; left: 50%; z-index: 0; pointer-events: none;
+      width: 270vw; aspect-ratio: 1; transform: translateX(-50%);
+      border-radius: 50%;
+      background: #101010;
+      box-shadow: inset 0 4px 50px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    /* Footer fits in one viewport under the fixed navbar (~76px), never taller than the Figma 796px */
+    .footer-fit {
+      min-height: min(796px, calc(100svh - 76px)); /* fills the screen; can still grow rather than clip on tiny phones */
+      /* The circle (d = 270vw) dips ~9.6vw at the page edges, so start the text below the arc + its glow */
+      padding-top: max(clamp(40px, 11vh, 135px), calc(9.6vw + 22px));
+      padding-bottom: clamp(20px, 4.5vh, 50px);
+    }
     /* ===== Footer bounce-in =====
        The layer glides up from below, eases into its resting spot, dips down once
        and settles. The dip goes downward so the arc never pokes above the footer and gets clipped. */
@@ -592,30 +607,17 @@
   <!-- ================= FOOTER (Figma 1440x796) ================= -->
   <footer id="contact" class="mt-20 lg:mt-[100px] bg-[#101010] relative overflow-hidden">
     <!-- Inner layer bounces up from the bottom when the footer scrolls into view (see .footer-bounce) -->
-    <div class="footer-bounce relative pt-24 lg:pt-[135px] pb-[50px]">
-    <!-- Domed background with soft grey glow along the arc (from Figma footer vector) -->
-    <!-- Slightly oversized so only the top arc's glow is visible (side/bottom edges sit off-screen) -->
-    <svg class="absolute top-0 z-0 pointer-events-none" style="left:-4%; width:108%; height:112%;" viewBox="0 0 1492 888" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <filter id="footer-arc-glow" x="0" y="0" width="1492" height="892" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-          <feOffset dy="4"/>
-          <feGaussianBlur stdDeviation="25"/>
-          <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-          <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0"/>
-          <feBlend mode="normal" in2="SourceGraphic"/>
-        </filter>
-      </defs>
-      <path filter="url(#footer-arc-glow)" fill="#101010"
-        d="M0 149.377V887.954H1492L1492 149.377C1387.46 76.8531 1074.76 6.32946 740.248 0.327444C405.736 -5.67457 100.7 71.8514 0 149.377Z"/>
-    </svg>
+    <div class="footer-bounce footer-fit relative flex flex-col">
+    <!-- Domed background: a huge perfect circle centred under the footer; only its top arc shows,
+         lit by a soft inner glow (Figma: inner shadow, white 5-9%, 50px blur) -->
+    <div class="footer-dome" aria-hidden="true"></div>
 
-    <div class="relative z-10 ec-container flex flex-col gap-16 lg:gap-[100px]">
+    <div class="relative z-10 ec-container flex-1 flex flex-col justify-between gap-[clamp(20px,4vh,48px)]">
       <!-- Contact block -->
-      <div class="lg:w-[649px] flex flex-col gap-[30px]">
+      <div class="lg:w-[860px] flex flex-col gap-[clamp(12px,2.6vh,30px)]">
         <div class="flex flex-col gap-[5px]">
           <span class="text-[13.5px] leading-[1.5] text-white/70">CONTACT US</span>
-          <h3 class="text-[28px] sm:text-[34px] lg:text-[40.5px] font-medium leading-[1.31] tracking-[0.01em] text-white">
+          <h3 class="text-[clamp(22px,min(4.4vh,6.5vw),40.5px)] font-medium leading-[1.31] tracking-[0.01em] text-white">
             Interested in working together, trying out the platform or simply learning more?
           </h3>
         </div>
@@ -628,7 +630,7 @@
         </div>
       </div>
 
-      <div class="flex flex-col gap-[60px]">
+      <div class="flex flex-col gap-[clamp(18px,4.5vh,60px)]">
         <!-- Quick links (Chivo Mono 200, 20px, 60px gaps) -->
         <nav class="flex flex-wrap gap-x-[60px] gap-y-4 font-mono font-extralight text-lg lg:text-xl text-white/70">
           <a href="#about" class="hover:text-white transition-colors">ABOUT</a>
@@ -639,7 +641,7 @@
 
         <!-- Logo left, socials + copyright right, aligned to the bottom -->
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
-          <img src="./assets/svgs/logo-footer.svg" alt="The Elite Crest" class="w-[240px] lg:w-[356px] h-auto" />
+          <img src="./assets/svgs/logo-footer.svg" alt="The Elite Crest" class="h-[clamp(70px,15vh,158px)] w-auto" />
           <div class="flex flex-col sm:items-end gap-2.5">
             <div class="flex items-center gap-10">
               <a href="https://youtube.com" target="_blank" rel="noreferrer" class="hover:opacity-80 transition-opacity" aria-label="YouTube"><img src="./assets/svgs/footer-yt.svg" alt="" class="w-[30px] h-[21px]" /></a>
