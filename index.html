@@ -28,7 +28,7 @@
           },
           colors: {
             brand: {
-              dark: '#080808',
+              dark: '#101010',
               surface: '#111111',
               card: '#161616',
               border: '#2a2a2a',
@@ -47,7 +47,7 @@
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #080808;
+      background: #101010;
     }
     ::-webkit-scrollbar-thumb {
       background: #262626;
@@ -57,29 +57,88 @@
       background: #3b3b3b;
     }
 
-    /* Glass Panels */
-    .glass-card {
-      background: rgba(18, 18, 18, 0.75);
+    /* ===== Figma design tokens ===== */
+    .ec-container { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 24px; }
+    @media (min-width: 1024px) { .ec-container { padding-inline: 65px; } }
+
+    #navbar.menu-open { background: rgba(16, 16, 16, 0.97); }
+    #navbar.is-scrolled {
+      background: rgba(16, 16, 16, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 8px;
+      padding-bottom: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
+    .nav-link {
+      font-size: 14px; line-height: 21px; letter-spacing: 0.7px; color: #fff;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: rgba(255, 255, 255, 0.7); }
 
-    .glow-hover {
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Small uppercase section label: Poppins 400 16px, 0.8px tracking, 70% white */
+    .ec-eyebrow {
+      font-size: 16px; line-height: 24px; letter-spacing: 0.8px;
+      text-transform: uppercase; color: rgba(255, 255, 255, 0.7);
     }
-    .glow-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.8), 0 0 20px 2px rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.3);
+    /* Mono sub-heading: Chivo Mono 600 18px, 0.9px tracking */
+    .ec-label {
+      font-family: 'Chivo Mono', monospace; font-weight: 600;
+      font-size: 18px; line-height: 21.4px; letter-spacing: 0.9px;
+      text-transform: uppercase; color: #fff;
     }
+    /* White, square-cornered button: Poppins 500 16px, #101010 text */
+    .ec-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #fff; color: #101010;
+      font-size: 16px; line-height: 24px; font-weight: 500;
+      transition: background-color 0.2s;
+    }
+    .ec-btn:hover { background: #e6e6e6; }
 
-    /* Red highlight text */
-    .text-gradient {
-      background: linear-gradient(180deg, #FFFFFF 0%, #B5B5B5 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .ec-bullets { font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, 0.7); padding-left: 10px; }
+    .ec-bullets li { position: relative; padding-left: 14px; }
+    .ec-bullets li::before { content: '\2022'; position: absolute; left: 0; }
+
+    /* Guest form fields: label 16px, 6px gap, 40px box with 30% white outline */
+    .ec-field { display: flex; flex-direction: column; gap: 6px; }
+    .ec-field > span { font-size: 16px; line-height: 24px; color: #fff; }
+    .ec-field input, .ec-field select, .ec-field textarea {
+      width: 100%; height: 40px; padding: 0 12px;
+      background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 0;
+      color: #fff; font-size: 15px; outline: none; transition: border-color 0.2s;
     }
+    .ec-field textarea { height: 89px; padding: 10px 12px; resize: vertical; }
+    .ec-field select {
+      appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 36px;
+      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='.5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px;
+    }
+    .ec-field select option { background: #161616; color: #fff; }
+    .ec-field input:focus, .ec-field select:focus, .ec-field textarea:focus { border-color: #fff; }
+
+    /* Reels: 336x520 cards, half-height dark fade, play / volume / progress controls */
+    .reel-track { scrollbar-width: none; }
+    .reel-track::-webkit-scrollbar { display: none; }
+    .reel-card {
+      position: relative; flex: 0 0 auto; width: min(336px, 72vw); aspect-ratio: 336 / 520;
+      background: #101010; overflow: hidden; scroll-snap-align: start; text-align: left;
+    }
+    .reel-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .reel-card:hover img { transform: scale(1.04); }
+    .reel-card::after {
+      content: ''; position: absolute; inset: 50% 0 0 0;
+      background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+    }
+    .reel-controls {
+      position: absolute; left: 18px; right: 18px; bottom: 14px; z-index: 1;
+      display: flex; flex-direction: column; gap: 7px; color: #fff;
+    }
+    .reel-icons { display: flex; align-items: center; justify-content: space-between; }
+    .reel-progress { display: block; height: 5px; border-radius: 10px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+    .reel-progress > span { display: block; height: 100%; border-radius: 10px; background: #fff; }
+
+    .social-icon img { width: 40px; height: 40px; transition: opacity 0.2s; }
+    .social-icon:hover img { opacity: 0.7; }
 
     /* ===== Lenis smooth scroll ===== */
     html.lenis, html.lenis body { height: auto; }
@@ -88,17 +147,16 @@
     .lenis.lenis-stopped { overflow: hidden; }
     .lenis.lenis-smooth iframe { pointer-events: none; }
 
-    /* ===== Philosophy information wheel ===== */
+    /* ===== Philosophy information wheel (Figma: glass dome, square number badge) ===== */
     #phil-wheel {
       /* width / height / top are set from JS based on viewport */
       transform: translateX(-50%);
     }
     .phil-disc {
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      background: radial-gradient(circle at 50% 20%, rgba(20, 20, 20, 0.35), rgba(8, 8, 8, 0.65) 60%);
-      backdrop-filter: blur(22px) saturate(110%);
-      -webkit-backdrop-filter: blur(22px) saturate(110%);
-      box-shadow: 0 0 80px rgba(0, 0, 0, 0.6) inset, 0 -10px 60px rgba(255, 255, 255, 0.04);
+      border: 1px solid #fff;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       transform: translateZ(0); /* own GPU layer so the blur isn't recomputed while the wheel turns */
     }
     #phil-rotor {
@@ -117,7 +175,7 @@
       position: absolute;
       top: 0;
       left: 50%;
-      width: min(480px, 78vw);
+      width: min(433px, 84vw);
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
@@ -126,78 +184,115 @@
       will-change: opacity;
     }
     .phil-item-badge {
-      width: 64px;
-      height: 64px;
-      margin-top: -32px; /* centre the badge on the rim */
+      width: 70px;
+      height: 74px;
+      margin-top: -37px; /* centre the badge on the rim */
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 9999px;
-      background: #f5f5f5;
-      color: #080808;
-      font-family: 'Chivo Mono', monospace;
-      font-weight: 700;
-      font-size: 1.35rem;
-      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.6);
+      background: #fff;
+      color: #101010;
+      font-family: 'Anton SC', 'Anton', sans-serif;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 1.8px;
     }
     .phil-item-arrow {
       position: relative;
-      width: 1px;
-      height: 72px;
-      background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0.35));
-      margin-bottom: 22px;
+      width: 2px;
+      height: 44px;
+      background: #fff;
+      margin-bottom: 18px;
     }
     .phil-item-arrow::after {
       content: '';
       position: absolute;
-      bottom: -1px;
+      bottom: 0;
       left: 50%;
-      width: 8px;
-      height: 8px;
-      border-right: 1px solid rgba(255,255,255,0.6);
-      border-bottom: 1px solid rgba(255,255,255,0.6);
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid #fff;
+      border-bottom: 2px solid #fff;
       transform: translateX(-50%) rotate(45deg);
     }
     .phil-item-title {
       font-family: 'Chivo Mono', monospace;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
       color: #fff;
-      font-size: clamp(1.15rem, 2.4vw, 1.9rem);
-      line-height: 1.15;
-      margin-bottom: 14px;
+      font-size: clamp(1.2rem, 2vw, 1.75rem);
+      line-height: 1.19;
+      max-width: 350px;
+      margin-bottom: 25px;
     }
     .phil-item-desc {
-      font-size: clamp(0.85rem, 1.3vw, 1rem);
-      line-height: 1.65;
-      color: #c8c8c8;
-      max-width: 440px;
+      font-size: clamp(0.95rem, 1.3vw, 1.125rem);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.7);
     }
     @media (max-width: 640px) {
-      .phil-item-badge { width: 52px; height: 52px; margin-top: -26px; font-size: 1.1rem; }
-      .phil-item-arrow { height: 48px; margin-bottom: 16px; }
+      .phil-item-badge { width: 56px; height: 60px; margin-top: -30px; font-size: 28px; }
+      .phil-item-arrow { height: 36px; margin-bottom: 14px; }
+      .phil-item-title { margin-bottom: 14px; }
+    }
+    /* ===== Newsletter scroll scene ===== */
+    #newsletter { height: 260vh; }
+    #newsletter .nl-stage {
+      position: sticky; top: 0; height: 100vh; overflow: hidden;
+      display: flex; align-items: center; padding-top: 72px; /* clear the fixed navbar */
+    }
+    #newsletter .nl-box {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      height: min(695px, calc(100vh - 110px)); min-height: 440px;
+    }
+    .nl-mark {
+      position: absolute; width: 190px; height: auto; pointer-events: none;
+      opacity: 0.85; filter: blur(2.5px); /* resting look = Figma's soft blurred mark */
+      will-change: transform, filter, opacity;
+    }
+    .nl-mark-a { left: 0; top: 0; }
+    .nl-mark-b { right: 0; bottom: 0; }
+    .nl-copy, .nl-form { will-change: transform, filter, opacity; }
+    @media (max-width: 1023px) { .nl-mark { width: 110px; } }
+    /* No-animation fallback (reduced motion / no JS hook): a normal, unpinned section */
+    #newsletter.nl-static { height: auto; }
+    #newsletter.nl-static .nl-stage { position: relative; height: auto; padding-top: 100px; }
+    /* ===== Footer bounce-in =====
+       The layer glides up from below, eases into its resting spot, dips down once
+       and settles. The dip goes downward so the arc never pokes above the footer and gets clipped. */
+    .footer-bounce { transform-origin: 50% 0; }
+    .footer-bounce.is-armed { transform: translateY(100%); }
+    .footer-bounce.is-armed.is-in {
+      transform: none;
+      animation: footer-bounce 1.6s both;
+      will-change: transform;
+    }
+    @keyframes footer-bounce {
+      0%   { transform: translateY(100%); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 0.9); }
+      55%  { transform: translateY(0);    animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1); }
+      77%  { transform: translateY(40px); animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+      100% { transform: translateY(0); }
     }
   </style>
 </head>
 
-<body class="bg-[#080808] text-white font-poppins selection:bg-red-600 selection:text-white antialiased overflow-x-hidden">
+<body class="bg-[#101010] text-white font-poppins selection:bg-red-600 selection:text-white antialiased overflow-x-hidden">
 
   <!-- ================= NAVBAR ================= -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5 bg-[#080808]/40 backdrop-blur-md border-b border-white/5">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
-      <!-- Brand Logo -->
-      <a href="#home" class="flex items-center gap-3 group">
-        <img src="./assets/logo-cropped.png" alt="The Elite Crest" class="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-[13px]">
+    <div class="ec-container flex items-center justify-between">
+      <!-- Brand Logo (Figma: 129x57) -->
+      <a href="#home" class="flex items-center group">
+        <img src="./assets/logo-cropped.png" alt="The Elite Crest" class="h-11 lg:h-[57px] w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-8 xl:gap-11">
-        <a href="#home" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">HOME</a>
-        <a href="#about" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">ABOUT</a>
-        <a href="#become-a-guest" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">BECOME OUR GUEST</a>
-        <a href="#sponsors" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">OUR SPONSORS</a>
-        <a href="#contact" class="text-xs xl:text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white transition-colors duration-200">CONTACT US</a>
+      <!-- Desktop Navigation (Poppins 400 14px, 0.7px tracking, 50px gaps) -->
+      <nav class="hidden lg:flex items-center gap-10 xl:gap-[50px]">
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#become-a-guest" class="nav-link">BECOME OUR GUEST</a>
+        <a href="#sponsors" class="nav-link">OUR SPONSORS</a>
+        <a href="#contact" class="nav-link">CONTACT US</a>
       </nav>
 
       <!-- Mobile Hamburger Button -->
@@ -209,253 +304,166 @@
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-[#0c0c0c] border-b border-white/10 px-6 py-6 space-y-4">
-      <a href="#home" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2 border-b border-white/5">HOME</a>
-      <a href="#about" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2 border-b border-white/5">ABOUT</a>
-      <a href="#become-a-guest" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2 border-b border-white/5">BECOME OUR GUEST</a>
-      <a href="#sponsors" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2 border-b border-white/5">OUR SPONSORS</a>
-      <a href="#contact" class="mobile-link block text-sm font-medium tracking-[0.18em] text-[#d1d1d1] hover:text-white py-2">CONTACT US</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#101010] border-b border-white/10 px-6 py-6 space-y-4 mt-3">
+      <a href="#home" class="mobile-link block text-sm tracking-[0.05em] text-white hover:text-white/70 py-2 border-b border-white/5">HOME</a>
+      <a href="#about" class="mobile-link block text-sm tracking-[0.05em] text-white hover:text-white/70 py-2 border-b border-white/5">ABOUT</a>
+      <a href="#become-a-guest" class="mobile-link block text-sm tracking-[0.05em] text-white hover:text-white/70 py-2 border-b border-white/5">BECOME OUR GUEST</a>
+      <a href="#sponsors" class="mobile-link block text-sm tracking-[0.05em] text-white hover:text-white/70 py-2 border-b border-white/5">OUR SPONSORS</a>
+      <a href="#contact" class="mobile-link block text-sm tracking-[0.05em] text-white hover:text-white/70 py-2">CONTACT US</a>
     </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <section id="home" class="relative min-h-[773px] lg:h-[820px] flex items-center pt-24 pb-16 overflow-hidden">
-    <!-- Studio Background Image with Figma exact overlay -->
+  <!-- ================= HERO SECTION (one full viewport, content centred) ================= -->
+  <section id="home" class="relative min-h-[100svh] lg:h-[100svh] lg:min-h-[560px] flex items-center pt-[96px] pb-10 overflow-hidden">
     <div class="absolute inset-0 z-0">
-      <img src="./assets/hero-bg.png" alt="Elite Crest Studio" class="w-full h-full object-cover object-center opacity-70" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/80"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-[#080808] via-transparent to-[#080808]/70"></div>
+      <img src="./assets/hero-bg.png" alt="" class="w-full h-full object-cover object-center opacity-95" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#101010] via-transparent to-[#101010]/50"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#101010]/75 via-transparent to-[#101010]/45"></div>
     </div>
 
-    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-8">
-      <!-- Left Column: Big Brand Display Title -->
-      <div class="lg:col-span-6 space-y-0">
-        <h1 class="font-anton uppercase tracking-tight text-white leading-[0.88] select-none text-[68px] sm:text-[90px] md:text-[110px] xl:text-[124px]">
-          <span class="text-3xl sm:text-4xl md:text-5xl font-poppins font-light lowercase tracking-normal block mb-1">the</span>
-          elite<br/>
-          Crest
-        </h1>
-      </div>
+    <div class="relative z-10 ec-container flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+      <!-- Wordmark (Figma: 393x280); shrinks on short screens so the hero always fits one viewport -->
+      <h1 class="shrink-0">
+        <img src="./assets/logo-wordmark.png" alt="The Elite Crest" class="w-[220px] sm:w-[300px] lg:w-auto lg:h-[min(280px,34vh)] select-none" />
+      </h1>
 
-      <!-- Right Column: Tagline, Bio & YouTube CTA -->
-      <div class="lg:col-span-6 lg:pl-10 space-y-6 max-w-xl">
-        <h2 class="text-xl sm:text-2xl md:text-[22px] font-semibold text-white leading-snug">
+      <!-- Tagline, bio and CTA (Figma: 492px wide column, 30px / 20px gaps) -->
+      <div class="lg:w-[492px] flex flex-col gap-[30px]">
+        <h2 class="text-lg sm:text-xl font-medium leading-[1.5] text-white">
           Real stories of Indian entrepreneurs, beyond the success headlines.
         </h2>
-        <p class="text-sm sm:text-base text-[#b0b0b0] font-normal leading-relaxed">
-          Host Sanjay Doshi sits down with entrepreneurs and business owners across India to talk about the first customer, the biggest challenges, the failures, and the decisions that were hard to make.
-        </p>
-        
-        <!-- CTA Button -->
-        <div class="pt-2">
-          <button onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="inline-flex items-center gap-3 bg-white text-black px-6 py-3.5 rounded-md font-poppins font-semibold text-xs tracking-[0.14em] uppercase transition-all duration-300 hover:bg-[#eaeaea] hover:scale-105 shadow-lg shadow-black/40 group">
-            <svg class="w-5 h-5 text-red-600 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-            </svg>
-            <span>WATCH ON YOUTUBE</span>
-          </button>
+        <div class="flex flex-col gap-5">
+          <p class="text-base sm:text-lg leading-[1.5] text-white/70">
+            Host Sanjay Doshi sits down with entrepreneurs and business owners across India to talk about the first customer, the biggest challenges, the failures, and the decisions that were hard to make.
+          </p>
+          <div>
+            <button onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="ec-btn w-[245px] h-[45px] gap-2.5">
+              <svg class="w-[30px] h-[30px]" viewBox="0 0 24 24" fill="#ff0000" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span>WATCH ON YOUTUBE</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ================= FEATURED EPISODES ================= -->
-  <section id="episodes" class="py-24 bg-[#080808] relative">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-      <!-- Section Header -->
-      <div class="text-center space-y-3 mb-16">
-        <span class="font-mono text-xs sm:text-sm tracking-[0.3em] uppercase text-[#888888]">FEATURED EPISODES</span>
-        <h2 class="font-mono text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide uppercase text-white max-w-3xl mx-auto leading-tight">
-          CHECKOUT THE EPISODES<br/>AVAILABLE ON THE YOUTUBE
+  <section id="episodes" class="pt-16 lg:pt-20">
+    <div class="ec-container">
+      <div class="text-center flex flex-col items-center gap-5 mb-12 lg:mb-[70px]">
+        <span class="ec-eyebrow">Featured episodes</span>
+        <h2 class="font-mono font-light uppercase text-white text-[28px] sm:text-[38px] lg:text-[48px] leading-[1.19]">
+          Checkout the Episodes<br class="hidden sm:block"/> Available On the Youtube
         </h2>
       </div>
 
-      <!-- Episodes Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Episode 1 -->
-        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
-          <div class="relative overflow-hidden rounded-lg aspect-video bg-[#121212] border border-white/10 glow-hover">
+      <!-- Episodes Grid (Figma: 3 x 422px, 22px gap, 16:9 thumbnails, 10px to title) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-[22px]">
+        <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group text-left">
+          <div class="overflow-hidden aspect-[422/237] bg-[#161616]">
             <img src="./assets/episode-1.png" alt="What it Takes to Build a Hospitality Empire" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-              <div class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110">
-                <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-            </div>
           </div>
-          <h3 class="mt-4 text-base sm:text-lg font-medium text-[#f0f0f0] group-hover:text-white transition-colors">
-            What it Takes to Build a Hospitality Empire
-          </h3>
-        </div>
-
-        <!-- Episode 2 -->
-        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
-          <div class="relative overflow-hidden rounded-lg aspect-video bg-[#121212] border border-white/10 glow-hover">
+          <h3 class="mt-2.5 text-base font-medium leading-6 text-white">What it Takes to Build a Hospitality Empire</h3>
+        </button>
+        <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group text-left">
+          <div class="overflow-hidden aspect-[422/237] bg-[#161616]">
             <img src="./assets/episode-2.png" alt="The Untold Journey of Entrepreneurship" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-              <div class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110">
-                <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-            </div>
           </div>
-          <h3 class="mt-4 text-base sm:text-lg font-medium text-[#f0f0f0] group-hover:text-white transition-colors">
-            The Untold Journey of Entrepreneurship
-          </h3>
-        </div>
-
-        <!-- Episode 3 -->
-        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
-          <div class="relative overflow-hidden rounded-lg aspect-video bg-[#121212] border border-white/10 glow-hover">
+          <h3 class="mt-2.5 text-base font-medium leading-6 text-white">The Untold Journey of Entrepreneurship</h3>
+        </button>
+        <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group text-left">
+          <div class="overflow-hidden aspect-[422/237] bg-[#161616]">
             <img src="./assets/episode-3.png" alt="The Truth About Building a Business From Scratch" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-              <div class="w-14 h-14 rounded-full bg-red-600/90 text-white flex items-center justify-center shadow-lg transform transition-transform duration-300 group-hover:scale-110">
-                <svg class="w-6 h-6 fill-current ml-1" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-            </div>
           </div>
-          <h3 class="mt-4 text-base sm:text-lg font-medium text-[#f0f0f0] group-hover:text-white transition-colors">
-            The Truth About Building a Business From Scratch
-          </h3>
-        </div>
+          <h3 class="mt-2.5 text-base font-medium leading-6 text-white">The Truth About Building a Business From Scratch</h3>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ================= MEET THE HOST ================= -->
-  <section id="about" class="py-24 bg-[#0a0a0a] border-y border-white/5 relative overflow-hidden">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      <!-- Left Column: Host Details -->
-      <div class="lg:col-span-7 space-y-8">
-        <div class="space-y-2">
-          <span class="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#888888]">MEET THE HOST</span>
-          <h2 class="font-anton text-5xl sm:text-6xl md:text-7xl lg:text-[80px] uppercase tracking-tight text-white leading-none">
-            SANJAY DOSHI
-          </h2>
+  <!-- ================= MEET THE HOST (Figma 1310x573) ================= -->
+  <section id="about" class="pt-20 lg:pt-[120px]">
+    <div class="ec-container flex flex-col lg:flex-row lg:justify-between gap-12">
+      <!-- Left column: name + bio on top, approach / audience pinned to the bottom -->
+      <div class="lg:w-[670px] lg:h-[573px] flex flex-col justify-between gap-10">
+        <div>
+          <span class="ec-eyebrow block">Meet the host</span>
+          <h2 class="font-anton text-white whitespace-nowrap text-[15vw] leading-[1.5] sm:text-[96px] lg:text-[128px] lg:leading-[192px] lg:-mt-5">Sanjay Doshi</h2>
+          <p class="text-base sm:text-lg leading-[1.5] text-white/70 lg:-mt-[15px]">
+            Sanjay Doshi is the host of The Elite Crest, where he sits down with entrepreneurs and business owners from across India. His conversations go past the polished success story to the first customer, the biggest challenges, the failures, and the decisions that were hard to make.
+          </p>
         </div>
 
-        <p class="text-base sm:text-lg text-[#c5c5c5] leading-relaxed max-w-2xl font-light">
-          Sanjay Doshi is the host of The Elite Crest, where he sits down with entrepreneurs and business owners from across India. His conversations go past the polished success story to the first customer, the biggest challenges, the failures, and the decisions that were hard to make.
-        </p>
-
-        <!-- Two Information Feature Blocks -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4">
-          <div class="border-l-2 border-white/20 pl-6 space-y-2">
-            <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#888888] block">THE APPROACH</span>
-            <p class="text-sm text-[#dedede] leading-relaxed">
-              First customer, failures, tough decisions. What it really took to build the business.
-            </p>
+        <div class="flex flex-col sm:flex-row gap-8 sm:gap-12 lg:mb-1.5">
+          <div class="sm:w-[332px] flex flex-col gap-2">
+            <h3 class="ec-label">THE APPROACH</h3>
+            <p class="text-base leading-6 text-white/70">First customer, failures, tough decisions. What it really took to build the business.</p>
           </div>
-          <div class="border-l-2 border-white/20 pl-6 space-y-2">
-            <span class="font-mono text-xs tracking-[0.2em] uppercase text-[#888888] block">WHO IT'S FOR</span>
-            <p class="text-sm text-[#dedede] leading-relaxed">
-              Founders, family business owners, and anyone who wants to start one.
-            </p>
+          <div class="sm:w-[290px] flex flex-col gap-2">
+            <h3 class="ec-label">WHO IT’S FOR</h3>
+            <p class="text-base leading-6 text-white/70">Founders, family business owners, and anyone who wants to start one.</p>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Host Photo -->
-      <div class="lg:col-span-5 flex justify-center lg:justify-end">
-        <div class="relative w-full max-w-[460px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-[#141414]">
-          <img src="./assets/host-sanjay.png" alt="Sanjay Doshi - Host of The Elite Crest" class="w-full h-auto object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
-        </div>
+      <!-- Right column: host photo (Figma: 521x573, square corners) -->
+      <div class="w-full max-w-[521px] aspect-[521/573] lg:aspect-auto lg:w-[521px] lg:h-[573px] bg-[#101010] overflow-hidden shrink-0">
+        <img src="./assets/host-sanjay.png" alt="Sanjay Doshi - Host of The Elite Crest" class="w-full h-full object-cover object-top" />
       </div>
     </div>
   </section>
 
-  <!-- ================= REELS SECTION ================= -->
-  <section class="py-24 bg-[#080808]">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12">
-      <div class="text-center mb-14">
-        <h2 class="font-mono text-sm sm:text-base tracking-[0.3em] uppercase text-[#9e9e9e]">
-          BEYOND THE CONVERSATION
-        </h2>
-      </div>
+  <!-- ================= REELS SECTION (Figma: #161616 band, 336x520 cards) ================= -->
+  <section class="mt-20 lg:mt-[150px] bg-[#161616] pt-[35px] pb-[43px]">
+    <div class="ec-container">
+      <h2 class="ec-eyebrow text-center mb-[35px]">Beyond The Conversation</h2>
 
-      <!-- 4 Vertical Reels -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <!-- Reel 1 -->
-        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
-          <div class="relative aspect-[9/14] rounded-xl overflow-hidden border border-white/10 bg-[#121212] glow-hover">
-            <img src="./assets/reel-1.png" alt="Elite Crest Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors"></div>
-            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-              <span class="text-xs font-mono text-white/80 bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm">Shorts</span>
-              <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
-                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Reel 2 -->
-        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
-          <div class="relative aspect-[9/14] rounded-xl overflow-hidden border border-white/10 bg-[#121212] glow-hover">
-            <img src="./assets/reel-2.png" alt="Elite Crest Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors"></div>
-            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-              <span class="text-xs font-mono text-white/80 bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm">Shorts</span>
-              <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
-                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Reel 3 -->
-        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
-          <div class="relative aspect-[9/14] rounded-xl overflow-hidden border border-white/10 bg-[#121212] glow-hover">
-            <img src="./assets/reel-3.png" alt="Elite Crest Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors"></div>
-            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-              <span class="text-xs font-mono text-white/80 bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm">Shorts</span>
-              <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
-                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Reel 4 -->
-        <div onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="group cursor-pointer">
-          <div class="relative aspect-[9/14] rounded-xl overflow-hidden border border-white/10 bg-[#121212] glow-hover">
-            <img src="./assets/reel-4.png" alt="Elite Crest Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            <div class="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors"></div>
-            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-              <span class="text-xs font-mono text-white/80 bg-black/60 px-2.5 py-1 rounded backdrop-blur-sm">Shorts</span>
-              <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
-                <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="reel-track flex gap-[30px] overflow-x-auto snap-x snap-mandatory">
+        <!-- progress widths follow the Figma frames: 140 / 78 / 202 / 140 of 300px -->
+        <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="reel-card" aria-label="Play reel">
+          <img src="./assets/reel-1.png" alt="Elite Crest reel: Imagine morning tomorrow" />
+          <span class="reel-controls"><span class="reel-icons"><svg viewBox="0 0 24 24" class="w-[15px] h-[15px]" fill="currentColor"><path d="M5 3.5v17l15-8.5z"/></svg><svg viewBox="0 0 16 16" class="w-[18px] h-[18px]" fill="currentColor"><path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"/><path d="M8.707 11.182A4.49 4.49 0 0 0 10.025 8a4.49 4.49 0 0 0-1.318-3.182L8 5.525A3.5 3.5 0 0 1 9.025 8 3.5 3.5 0 0 1 8 10.475zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06"/></svg></span><span class="reel-progress"><span style="width:46.7%"></span></span></span>
+        </button>
+        <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="reel-card" aria-label="Play reel">
+          <img src="./assets/reel-3.png" alt="Elite Crest reel: Perfect conditions rarely arrive" />
+          <span class="reel-controls"><span class="reel-icons"><svg viewBox="0 0 24 24" class="w-[15px] h-[15px]" fill="currentColor"><path d="M5 3.5v17l15-8.5z"/></svg><svg viewBox="0 0 16 16" class="w-[18px] h-[18px]" fill="currentColor"><path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"/><path d="M8.707 11.182A4.49 4.49 0 0 0 10.025 8a4.49 4.49 0 0 0-1.318-3.182L8 5.525A3.5 3.5 0 0 1 9.025 8 3.5 3.5 0 0 1 8 10.475zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06"/></svg></span><span class="reel-progress"><span style="width:26%"></span></span></span>
+        </button>
+        <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="reel-card" aria-label="Play reel">
+          <img src="./assets/reel-2.png" alt="Elite Crest reel: Financial mistake" />
+          <span class="reel-controls"><span class="reel-icons"><svg viewBox="0 0 24 24" class="w-[15px] h-[15px]" fill="currentColor"><path d="M5 3.5v17l15-8.5z"/></svg><svg viewBox="0 0 16 16" class="w-[18px] h-[18px]" fill="currentColor"><path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"/><path d="M8.707 11.182A4.49 4.49 0 0 0 10.025 8a4.49 4.49 0 0 0-1.318-3.182L8 5.525A3.5 3.5 0 0 1 9.025 8 3.5 3.5 0 0 1 8 10.475zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06"/></svg></span><span class="reel-progress"><span style="width:67.3%"></span></span></span>
+        </button>
+        <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ')" class="reel-card" aria-label="Play reel">
+          <img src="./assets/reel-4.png" alt="Elite Crest reel: How much did it cost?" />
+          <span class="reel-controls"><span class="reel-icons"><svg viewBox="0 0 24 24" class="w-[15px] h-[15px]" fill="currentColor"><path d="M5 3.5v17l15-8.5z"/></svg><svg viewBox="0 0 16 16" class="w-[18px] h-[18px]" fill="currentColor"><path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z"/><path d="M8.707 11.182A4.49 4.49 0 0 0 10.025 8a4.49 4.49 0 0 0-1.318-3.182L8 5.525A3.5 3.5 0 0 1 9.025 8 3.5 3.5 0 0 1 8 10.475zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06"/></svg></span><span class="reel-progress"><span style="width:46.7%"></span></span></span>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- ================= PHILOSOPHY SECTION ================= -->
   <!-- Tall wrapper: scrolling through it rotates the wheel while the inner stage stays pinned -->
-  <section id="philosophy" class="relative" style="height: 600vh;">
+  <section id="philosophy" class="relative mt-[50px]" style="height: 600vh;">
    <div id="phil-stage" class="sticky top-0 h-screen overflow-hidden">
-    <!-- Dark Studio Ambiance Background -->
     <div class="absolute inset-0 z-0">
-      <img src="./assets/philosophy-bg.png" alt="The Philosophy Background" class="w-full h-full object-cover opacity-35" />
-      <div class="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]/60"></div>
+      <img src="./assets/philosophy-bg.png" alt="" class="w-full h-full object-cover opacity-65" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#101010]/80 via-transparent to-[#101010]/40"></div>
     </div>
 
-    <!-- Information Wheel: blurred disc + rotating rim with the five ideas -->
+    <!-- Information Wheel: glass disc + rotating rim with the five ideas -->
     <div id="phil-wheel" class="absolute left-1/2 z-10 pointer-events-none" aria-hidden="true">
       <div class="phil-disc absolute inset-0 rounded-full"></div>
       <div id="phil-rotor" class="absolute inset-0"></div>
     </div>
 
-    <div class="relative z-20 max-w-[1400px] mx-auto px-6 md:px-12 text-center pt-24 sm:pt-28">
-      <!-- Headers -->
-      <div id="phil-header" class="space-y-3">
-        <h2 class="font-mono text-2xl sm:text-3xl md:text-4xl font-semibold uppercase tracking-wider text-white">
-          THE PHILOSOPHY BEHIND ELITE CREST
+    <div class="relative z-20 ec-container pt-24 lg:pt-[110px]">
+      <!-- Header (Figma: title left 536px wide, note right 362px wide) -->
+      <div id="phil-header" class="flex flex-col lg:flex-row lg:justify-between gap-4">
+        <h2 class="font-mono font-semibold uppercase text-white text-[28px] sm:text-[36px] lg:text-[48px] leading-[1.19] lg:max-w-[536px]">
+          The Philosophy Behind Elite Crest
         </h2>
-        <p class="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#a0a0a0]">
+        <p class="text-base lg:text-lg leading-[1.5] text-white lg:max-w-[362px]">
           FIVE IDEAS EVERY CONVERSATION IS BUILT AROUND.
         </p>
       </div>
@@ -466,175 +474,125 @@
    </div>
   </section>
 
-  <!-- ================= BECOME A GUEST SECTION ================= -->
-  <section id="become-a-guest" class="py-24 bg-[#0a0a0a] border-t border-white/5 relative">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-      <!-- Left Column: Story Details & Guidelines -->
-      <div class="lg:col-span-6 space-y-8">
-        <div class="space-y-3">
-          <span class="font-mono text-xs sm:text-sm tracking-[0.25em] uppercase text-[#888888]">Become a Guest</span>
-          <h2 class="font-mono text-2xl sm:text-3xl md:text-4xl font-semibold uppercase text-white leading-tight">
-            Have a business story worth telling?
-          </h2>
+  <!-- ================= BECOME A GUEST (Figma 1311x517, three columns) ================= -->
+  <section id="become-a-guest" class="pt-20 lg:pt-[100px]">
+    <div class="ec-container grid grid-cols-1 md:grid-cols-2 gap-12 lg:flex lg:flex-row lg:items-center lg:gap-[62px]">
+      <!-- Column 1: title + intro -->
+      <div class="lg:w-[295px] shrink-0 flex flex-col gap-8 lg:gap-[60px]">
+        <div>
+          <h2 class="font-anton text-[36px] leading-[1.5] text-white">Become a Guest</h2>
+          <p class="text-base leading-6 text-white/70">Have a business story worth telling?</p>
         </div>
-
-        <p class="text-sm sm:text-base text-[#b0b0b0] leading-relaxed">
+        <p class="text-base sm:text-lg leading-[1.5] text-white/70">
           The Elite Crest talks to entrepreneurs and business owners from across India. If you’ve built a business, tell us how: the first customer, the setbacks, and the decisions that were hard to make.
         </p>
+      </div>
 
-        <div class="space-y-6 pt-2">
-          <!-- Who Can Apply -->
-          <div class="space-y-2">
-            <h3 class="font-mono text-xs tracking-[0.25em] uppercase text-white font-semibold">WHO CAN APPLY</h3>
-            <ul class="text-sm text-[#b0b0b0] space-y-1.5 list-disc list-inside">
-              <li>Startup founder</li>
-              <li>Family business owners</li>
-              <li>Established business owners</li>
-            </ul>
-          </div>
-
-          <!-- What to share -->
-          <div class="space-y-2">
-            <h3 class="font-mono text-xs tracking-[0.25em] uppercase text-white font-semibold">What to share in your story</h3>
-            <ul class="text-sm text-[#b0b0b0] space-y-1.5 list-disc list-inside">
-              <li>How you got your first customer</li>
-              <li>A failure and what you did next</li>
-              <li>A tough decision you had to make</li>
-            </ul>
-          </div>
+      <!-- Column 2: who can apply / what to share -->
+      <div class="lg:w-[319px] shrink-0 flex flex-col gap-10 lg:gap-[70px]">
+        <div class="flex flex-col gap-2">
+          <h3 class="ec-label">WHO CAN APPLY</h3>
+          <ul class="ec-bullets">
+            <li>Startup founder</li>
+            <li>Family business owners</li>
+            <li>Established business owners</li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="ec-label">WHAT TO SHARE IN YOUR STORY</h3>
+          <ul class="ec-bullets">
+            <li>How you got your first customer</li>
+            <li>A failure and what you did next</li>
+            <li>A tough decision you had to make.</li>
+          </ul>
         </div>
       </div>
 
-      <!-- Right Column: Interactive Guest Form -->
-      <div class="lg:col-span-6">
-        <form id="guest-form" class="glass-card p-8 sm:p-10 rounded-2xl border border-white/10 space-y-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <!-- Full Name -->
-            <div class="space-y-2">
-              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Full name*</label>
-              <input type="text" required placeholder="John Doe" class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
-            </div>
-
-            <!-- Mail -->
-            <div class="space-y-2">
-              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Mail*</label>
-              <input type="email" required placeholder="john@example.com" class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
-            </div>
-
-            <!-- Phone Number -->
-            <div class="space-y-2">
-              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Phone number*</label>
-              <input type="tel" required placeholder="+91 98765 43210" class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
-            </div>
-
-            <!-- Business Name -->
-            <div class="space-y-2">
-              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Business name*</label>
-              <input type="text" required placeholder="Your Company Ltd" class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
-            </div>
-
-            <!-- Industry -->
-            <div class="space-y-2">
-              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Industry*</label>
-              <input type="text" required placeholder="Hospitality, Tech, Retail..." class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors" />
-            </div>
-
-            <!-- Which describes you? -->
-            <div class="space-y-2">
-              <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Which describes you?*</label>
-              <select required class="w-full bg-[#161616] border border-white/10 rounded-md px-4 py-3 text-sm text-white focus:outline-none focus:border-white transition-colors">
-                <option value="">Select option</option>
-                <option value="startup">Startup Founder</option>
-                <option value="family">Family Business Owner</option>
-                <option value="established">Established Business Owner</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Story in Short -->
-          <div class="space-y-2">
-            <label class="block text-xs font-mono uppercase tracking-wider text-[#b0b0b0]">Your story in short</label>
-            <textarea rows="4" placeholder="Briefly describe your milestones, key challenges, and turning points..." class="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-white transition-colors"></textarea>
-          </div>
-
-          <!-- Submit Button -->
-          <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-white text-black font-semibold text-xs font-mono uppercase tracking-[0.2em] rounded hover:bg-neutral-200 transition-colors duration-200">
-            SUBMIT
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PARTNER SECTION ================= -->
-  <section id="sponsors" class="relative py-32 flex items-center justify-center overflow-hidden">
-    <!-- Partner Background -->
-    <div class="absolute inset-0 z-0">
-      <img src="./assets/partner-bg.png" alt="Podcast Table Partnership" class="w-full h-full object-cover opacity-60" />
-      <div class="absolute inset-0 bg-black/60"></div>
-    </div>
-
-    <div class="relative z-10 max-w-[1400px] mx-auto px-6 text-center space-y-6">
-      <h2 class="font-anton text-4xl sm:text-5xl md:text-6xl uppercase tracking-wider text-white">
-        Partner With Elite Crest
-      </h2>
-      <p class="font-mono text-sm sm:text-base tracking-[0.2em] uppercase text-[#dedede]">
-        Put your product on our podcast table.
-      </p>
-
-      <div class="pt-4">
-        <a href="#contact" class="inline-flex items-center gap-2 bg-white text-black px-8 py-3.5 rounded font-poppins font-semibold text-xs tracking-[0.16em] uppercase hover:bg-neutral-200 transition-all duration-200">
-          <span>Contact Us</span>
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= NEWSLETTER SECTION ================= -->
-  <section class="py-24 bg-[#080808] border-t border-white/5 relative overflow-hidden">
-    <!-- Soundwaves flanking the section -->
-    <div class="absolute left-0 top-1/2 -translate-y-1/2 opacity-20 pointer-events-none hidden md:block">
-      <img src="./assets/svgs/soundwave-mail-1.svg" alt="" class="w-48 h-auto" />
-    </div>
-    <div class="absolute right-0 top-1/2 -translate-y-1/2 opacity-20 pointer-events-none hidden md:block">
-      <img src="./assets/svgs/soundwave-mail-2.svg" alt="" class="w-48 h-auto" />
-    </div>
-
-    <div class="relative z-10 max-w-3xl mx-auto px-6 text-center space-y-8">
-      <h2 class="font-anton text-4xl sm:text-5xl md:text-6xl uppercase tracking-tight text-white leading-tight">
-        The next story,<br/>in your inbox.
-      </h2>
-
-      <!-- Email Subscription Form -->
-      <form id="newsletter-form" class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto">
-        <input type="email" required placeholder="Enter your email" class="w-full sm:flex-1 bg-white/5 border border-white/20 rounded px-5 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-white transition-colors" />
-        <button type="submit" class="w-full sm:w-auto whitespace-nowrap bg-white text-black px-6 py-3.5 rounded font-mono font-bold text-xs uppercase tracking-[0.15em] hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2">
-          <span>GET NEW EPISODES</span>
-          <span>➔</span>
-        </button>
+      <!-- Column 3: application form (Figma: #161616 card, 5px radius, 39px side padding) -->
+      <form id="guest-form" class="w-full md:col-span-2 lg:w-[573px] lg:ml-auto bg-[#161616] rounded-[5px] px-6 sm:px-[39px] py-[30px]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-[21px] gap-y-[22px]">
+          <label class="ec-field"><span>Full name*</span><input type="text" name="name" required autocomplete="name" /></label>
+          <label class="ec-field"><span>Mail*</span><input type="email" name="email" required autocomplete="email" /></label>
+          <label class="ec-field"><span>Phone number*</span><input type="tel" name="phone" required autocomplete="tel" /></label>
+          <label class="ec-field"><span>Business name*</span><input type="text" name="business" required autocomplete="organization" /></label>
+          <label class="ec-field"><span>Industry*</span><input type="text" name="industry" required /></label>
+          <label class="ec-field"><span>Which describes you?*</span>
+            <select name="role" required>
+              <option value="" disabled selected hidden></option>
+              <option value="startup">Startup founder</option>
+              <option value="family">Family business owner</option>
+              <option value="established">Established business owner</option>
+            </select>
+          </label>
+          <label class="ec-field sm:col-span-2"><span>Your story in short</span><textarea name="story" rows="3"></textarea></label>
+        </div>
+        <button type="submit" class="ec-btn w-full sm:w-[195px] h-10 mt-[22px]">SUBMIT</button>
       </form>
-
-      <!-- Social Links -->
-      <div class="flex items-center justify-center gap-6 pt-4 text-white/60">
-        <a href="https://instagram.com" target="_blank" rel="noreferrer" class="hover:text-white transition-colors" aria-label="Instagram">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-        <a href="https://youtube.com" target="_blank" rel="noreferrer" class="hover:text-white transition-colors" aria-label="YouTube">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href="https://facebook.com" target="_blank" rel="noreferrer" class="hover:text-white transition-colors" aria-label="Facebook">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="hover:text-white transition-colors" aria-label="LinkedIn">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        </a>
-      </div>
     </div>
   </section>
 
-  <!-- ================= FOOTER ================= -->
-  <footer id="contact" class="bg-[#080808] pt-28 sm:pt-36 pb-12 relative overflow-hidden">
+  <!-- ================= PARTNER SECTION (Figma 1440x600) ================= -->
+  <section id="sponsors" class="relative mt-20 lg:mt-[100px] h-[480px] lg:h-[600px] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="./assets/partner-bg.png" alt="" class="w-full h-full object-cover" />
+    </div>
+
+    <div class="relative z-10 px-6 text-center flex flex-col items-center gap-[25px]">
+      <div>
+        <h2 class="font-anton text-white text-[40px] sm:text-[52px] lg:text-[64px] leading-[1.5]">Partner With Elite Crest</h2>
+        <p class="text-base leading-6 text-white/70">Put your product on our podcast table.</p>
+      </div>
+      <a href="#contact" class="ec-btn h-[45px] px-[23px] gap-[5px]">
+        <span>Contact Us</span>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER SECTION (Figma 1310x695) ================= -->
+  <!-- Tall wrapper: while it scrolls past, the stage stays pinned and the scene plays.
+       The two logo marks fly out diagonally from the centre to their corners (blurred -> sharp -> soft),
+       then the heading and the email form come into focus. -->
+  <section id="newsletter">
+   <div class="nl-stage">
+    <div class="ec-container">
+      <div class="nl-box">
+        <img src="./assets/logo-icon.png" alt="" aria-hidden="true" class="nl-mark nl-mark-a" />
+        <img src="./assets/logo-icon.png" alt="" aria-hidden="true" class="nl-mark nl-mark-b" />
+
+        <div class="relative z-10 w-full max-w-[486px] flex flex-col gap-10">
+          <h2 class="nl-copy font-anton text-white text-center text-[52px] sm:text-[64px] lg:text-[80px] leading-none">
+            The next story,<br/>in your inbox.
+          </h2>
+
+          <div class="nl-form flex flex-col gap-[15px]">
+            <!-- Underlined email field with inline submit -->
+            <form id="newsletter-form" class="flex items-center h-[34px] border-b border-white">
+              <input type="email" required placeholder="Email" aria-label="Email address" class="min-w-0 flex-1 bg-transparent px-2.5 text-base leading-4 uppercase text-white placeholder:text-white/70 focus:outline-none" />
+              <button type="submit" class="flex items-center shrink-0 text-white text-sm sm:text-base font-medium uppercase tracking-[0.05em] hover:text-white/70 transition-colors">
+                <span>Get new episodes</span>
+                <svg class="w-[34px] h-[34px] p-[7px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </button>
+            </form>
+
+            <!-- Social links (Figma: 40px icons spread across the field width) -->
+            <div class="flex items-center justify-between">
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" class="social-icon" aria-label="Instagram"><img src="./assets/svgs/icon-instagram.svg" alt="" /></a>
+              <a href="https://youtube.com" target="_blank" rel="noreferrer" class="social-icon" aria-label="YouTube"><img src="./assets/svgs/icon-youtube.svg" alt="" /></a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" class="social-icon" aria-label="Facebook"><img src="./assets/svgs/icon-facebook.svg" alt="" /></a>
+              <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="social-icon" aria-label="LinkedIn"><img src="./assets/svgs/icon-linkedin.svg" alt="" /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- ================= FOOTER (Figma 1440x796) ================= -->
+  <footer id="contact" class="mt-20 lg:mt-[100px] bg-[#101010] relative overflow-hidden">
+    <!-- Inner layer bounces up from the bottom when the footer scrolls into view (see .footer-bounce) -->
+    <div class="footer-bounce relative pt-24 lg:pt-[135px] pb-[50px]">
     <!-- Domed background with soft grey glow along the arc (from Figma footer vector) -->
     <!-- Slightly oversized so only the top arc's glow is visible (side/bottom edges sit off-screen) -->
     <svg class="absolute top-0 z-0 pointer-events-none" style="left:-4%; width:108%; height:112%;" viewBox="0 0 1492 888" preserveAspectRatio="none" aria-hidden="true">
@@ -652,57 +610,47 @@
         d="M0 149.377V887.954H1492L1492 149.377C1387.46 76.8531 1074.76 6.32946 740.248 0.327444C405.736 -5.67457 100.7 71.8514 0 149.377Z"/>
     </svg>
 
-    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
-        <!-- Contact CTA -->
-        <div class="lg:col-span-7 space-y-4">
-          <span class="font-mono text-xs tracking-[0.25em] uppercase text-[#888888]">CONTACT US</span>
-          <h3 class="text-2xl sm:text-3xl font-light text-white max-w-lg leading-snug">
+    <div class="relative z-10 ec-container flex flex-col gap-16 lg:gap-[100px]">
+      <!-- Contact block -->
+      <div class="lg:w-[649px] flex flex-col gap-[30px]">
+        <div class="flex flex-col gap-[5px]">
+          <span class="text-[13.5px] leading-[1.5] text-white/70">CONTACT US</span>
+          <h3 class="text-[28px] sm:text-[34px] lg:text-[40.5px] font-medium leading-[1.31] tracking-[0.01em] text-white">
             Interested in working together, trying out the platform or simply learning more?
           </h3>
-          <div class="pt-4">
-            <span class="font-mono text-xs uppercase tracking-wider text-[#888888] block mb-1">Connect With Us At</span>
-            <a href="mailto:hello@thelitecrest.ai" class="inline-flex items-center gap-2 text-xl sm:text-2xl font-mono text-white hover:text-red-500 transition-colors">
-              <span>hello@thelitecrest.ai</span>
-              <span>↗</span>
-            </a>
-          </div>
         </div>
+        <div class="flex flex-col gap-[5px]">
+          <span class="text-[13.5px] leading-[1.5] text-white/70">Connect With Us At</span>
+          <a href="mailto:hello@thelitecrest.ai" class="inline-flex items-center gap-[5px] text-[20.25px] leading-[1.5] text-white hover:text-white/70 transition-colors w-fit">
+            <span>hello@thelitecrest.ai</span>
+            <span class="font-sans">↗</span>
+          </a>
+        </div>
+      </div>
 
-        <!-- Quick Links -->
-        <div class="lg:col-span-5 flex flex-col justify-between">
-          <div class="flex flex-wrap gap-8 text-xs font-mono uppercase tracking-[0.2em] text-[#d1d1d1]">
-            <a href="#about" class="hover:text-white transition-colors">ABOUT</a>
-            <a href="#become-a-guest" class="hover:text-white transition-colors">BECOME OUR GUEST</a>
-            <a href="#sponsors" class="hover:text-white transition-colors">OUR SPONSORS</a>
-            <a href="#contact" class="hover:text-white transition-colors">CONTACT US</a>
-          </div>
-          
-          <div class="pt-8 flex items-center justify-between">
-            <!-- Footer Logo -->
-            <img src="./assets/logo-cropped.png" alt="The Elite Crest" class="h-10 w-auto object-contain opacity-90" />
-            
-            <!-- Socials -->
-            <div class="flex items-center gap-4 text-white/60">
-              <a href="https://youtube.com" target="_blank" rel="noreferrer" class="hover:text-red-500 transition-colors" aria-label="YouTube">
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" class="hover:text-pink-500 transition-colors" aria-label="Instagram">
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-              </a>
-              <a href="https://facebook.com" target="_blank" rel="noreferrer" class="hover:text-blue-500 transition-colors" aria-label="Facebook">
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-              </a>
+      <div class="flex flex-col gap-[60px]">
+        <!-- Quick links (Chivo Mono 200, 20px, 60px gaps) -->
+        <nav class="flex flex-wrap gap-x-[60px] gap-y-4 font-mono font-extralight text-lg lg:text-xl text-white/70">
+          <a href="#about" class="hover:text-white transition-colors">ABOUT</a>
+          <a href="#become-a-guest" class="hover:text-white transition-colors">BECOME OUR GUEST</a>
+          <a href="#sponsors" class="hover:text-white transition-colors">OUR SPONSORS</a>
+          <a href="#contact" class="hover:text-white transition-colors">CONTACT US</a>
+        </nav>
+
+        <!-- Logo left, socials + copyright right, aligned to the bottom -->
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
+          <img src="./assets/svgs/logo-footer.svg" alt="The Elite Crest" class="w-[240px] lg:w-[356px] h-auto" />
+          <div class="flex flex-col sm:items-end gap-2.5">
+            <div class="flex items-center gap-10">
+              <a href="https://youtube.com" target="_blank" rel="noreferrer" class="hover:opacity-80 transition-opacity" aria-label="YouTube"><img src="./assets/svgs/footer-yt.svg" alt="" class="w-[30px] h-[21px]" /></a>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer" class="hover:opacity-80 transition-opacity" aria-label="Instagram"><img src="./assets/svgs/footer-insta.svg" alt="" class="w-[30px] h-[30px]" /></a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" class="hover:opacity-80 transition-opacity" aria-label="Facebook"><img src="./assets/svgs/footer-fb.svg" alt="" class="w-[30px] h-[30px]" /></a>
             </div>
+            <p class="text-base leading-6 text-white/70">© 2026 The Elite Crest. All rights reserved</p>
           </div>
         </div>
       </div>
-
-      <!-- Copyright -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#666666]">
-        <p>© 2026 The Elite Crest. All rights reserved.</p>
-        <p class="mt-2 sm:mt-0">Designed & Developed from Figma</p>
-      </div>
+    </div>
     </div>
   </footer>
 
@@ -761,27 +709,22 @@
     // Mobile Drawer Toggle
     const mobileBtn = document.getElementById('mobile-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
-    mobileBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
+    const setMobileMenu = open => {
+      mobileMenu.classList.toggle('hidden', !open);
+      navbar.classList.toggle('menu-open', open);
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    };
+    mobileBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
 
     document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
+      link.addEventListener('click', () => setMobileMenu(false));
     });
 
     // Navbar Scroll Background effect
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 40) {
-        navbar.classList.add('bg-[#080808]/95', 'shadow-2xl');
-        navbar.classList.remove('bg-[#080808]/40', 'py-5');
-        navbar.classList.add('py-3');
-      } else {
-        navbar.classList.remove('bg-[#080808]/95', 'shadow-2xl', 'py-3');
-        navbar.classList.add('bg-[#080808]/40', 'py-5');
-      }
+      const scrolled = window.scrollY > 40;
+      navbar.classList.toggle('is-scrolled', scrolled);
     });
 
     // Philosophy 5 Ideas Data
@@ -852,7 +795,7 @@
 
     function layoutPhilWheel() {
       const vw = window.innerWidth;
-      const d = vw < 640 ? Math.max(vw * 1.7, 560) : Math.min(1500, Math.max(vw * 0.78, 680));
+      const d = vw < 640 ? Math.max(vw * 1.7, 560) : Math.min(1600, Math.max(vw, 680));
       const stageTop = philStage.getBoundingClientRect().top;
       const headerBottom = philHeader.getBoundingClientRect().bottom - stageTop;
       philWheel.style.width = d + 'px';
@@ -988,6 +931,89 @@
       showToast('Subscribed! You will receive new episode alerts directly in your inbox.');
       e.target.reset();
     });
+    // ===== Newsletter scroll scene =====
+    (() => {
+      const wrap = document.getElementById('newsletter');
+      const box = wrap.querySelector('.nl-box');
+      const marks = [...wrap.querySelectorAll('.nl-mark')];
+      const copy = wrap.querySelector('.nl-copy');
+      const form = wrap.querySelector('.nl-form');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        wrap.classList.add('nl-static');
+        return;
+      }
+      const clamp01 = v => Math.min(1, Math.max(0, v));
+      const ease = t => t * t * (3 - 2 * t);
+      let top = 0, total = 1, offsets = [], last = -1;
+
+      // Cache geometry (only on load / resize): section range + each mark's vector to the centre
+      function measure() {
+        const y = lenis ? lenis.animatedScroll : window.scrollY;
+        top = wrap.getBoundingClientRect().top + y;
+        total = Math.max(1, wrap.offsetHeight - window.innerHeight);
+        const b = box.getBoundingClientRect();
+        const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+        offsets = marks.map(m => {
+          m.style.transform = 'none';
+          const r = m.getBoundingClientRect();
+          return [cx - (r.left + r.width / 2), cy - (r.top + r.height / 2)];
+        });
+        last = -1;
+        update();
+      }
+
+      function update() {
+        const y = lenis ? lenis.animatedScroll : window.scrollY;
+        const p = clamp01((y - top) / total);
+        if (Math.abs(p - last) < 0.0005) return;
+        last = p;
+
+        // 1) Marks travel from near the centre out to their corners and grow
+        const t = ease(clamp01(p / 0.7));
+        const k = 0.8 * (1 - t); // stop short of the exact centre so the two stay diagonal
+        const blur = t < 0.5 ? 14 * (1 - t / 0.5) : 2.5 * ((t - 0.5) / 0.5); // blurred -> sharp -> soft
+        marks.forEach((m, i) => {
+          const [dx, dy] = offsets[i];
+          m.style.transform = `translate3d(${(dx * k).toFixed(1)}px, ${(dy * k).toFixed(1)}px, 0) scale(${(0.45 + 0.55 * t).toFixed(3)})`;
+          m.style.filter = `blur(${blur.toFixed(2)}px)`;
+          m.style.opacity = (0.45 + 0.4 * t).toFixed(3);
+        });
+
+        // 2) Heading comes into focus, 3) then the email field + socials
+        const c = ease(clamp01((p - 0.3) / 0.45));
+        copy.style.opacity = c.toFixed(3);
+        copy.style.filter = `blur(${(18 * (1 - c)).toFixed(2)}px)`;
+        copy.style.transform = `translateY(${(24 * (1 - c)).toFixed(1)}px) scale(${(0.96 + 0.04 * c).toFixed(3)})`;
+
+        const f = ease(clamp01((p - 0.45) / 0.4));
+        form.style.opacity = f.toFixed(3);
+        form.style.filter = `blur(${(10 * (1 - f)).toFixed(2)}px)`;
+        form.style.transform = `translateY(${(20 * (1 - f)).toFixed(1)}px)`;
+        form.style.visibility = f > 0.02 ? 'visible' : 'hidden'; // not tabbable while invisible
+      }
+
+      measure();
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
+      if (lenis) window.afterScrollFrame.push(update);
+      else window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    })();
+
+    // ===== Footer elastic bounce-in =====
+    // Plays each time the visitor scrolls down to the footer; resets once it's fully off-screen.
+    (() => {
+      const layer = document.querySelector('#contact .footer-bounce');
+      if (!layer || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      layer.classList.add('is-armed'); // hidden below until it's reached (only armed when JS runs)
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
+          layer.classList.add('is-in');
+        } else if (!entry.isIntersecting) {
+          layer.classList.remove('is-in');
+        }
+      }, { threshold: [0, 0.15] }).observe(layer.parentElement);
+    })();
   </script>
 </body>
 </html>
