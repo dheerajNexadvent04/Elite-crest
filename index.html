@@ -675,12 +675,16 @@
   </section>
 
   <!-- ================= PARTNER SECTION (Figma 1440x600) ================= -->
-  <section id="sponsors" class="relative mt-20 lg:mt-[100px] h-[480px] lg:h-[600px] flex items-center justify-center overflow-hidden">
+  <section id="sponsors" class="relative mt-20 lg:mt-[100px] aspect-[1185/1327] sm:aspect-auto sm:h-[480px] lg:h-[600px] flex items-start sm:items-center justify-center overflow-hidden">
     <div class="absolute inset-0 z-0">
-      <img src="./assets/partner-bg.png" alt="" class="w-full h-full object-cover" />
+      <picture class="block w-full h-full">
+        <source media="(max-width: 639px)" srcset="./assets/partner-mobile.jpg" />
+        <img src="./assets/partner-bg.png" alt="" loading="lazy" class="w-full h-full object-cover" />
+      </picture>
+      <div class="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-black/60 to-transparent sm:hidden"></div>
     </div>
 
-    <div class="relative z-10 px-6 text-center flex flex-col items-center gap-[25px]">
+    <div class="relative z-10 px-6 pt-10 sm:pt-0 text-center flex flex-col items-center gap-[25px]">
       <div>
         <h2 class="ec-heading font-anton text-white text-[40px] sm:text-[52px] lg:text-[64px] leading-[1.5]">Partner With The Elite Crest</h2>
         <p class="text-base leading-6 text-white/70">Put your product on our podcast table.</p>
