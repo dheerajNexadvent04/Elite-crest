@@ -6,7 +6,11 @@
   <title>The Elite Crest | Real Stories of Indian Entrepreneurs</title>
   
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="./assets/logo-cropped.png" />
+  <link rel="icon" href="./assets/favicon/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png" />
+  <meta name="theme-color" content="#101010" />
 
   <!-- Google Fonts: Anton SC, Chivo Mono, Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +78,16 @@
       font-size: 14px; line-height: 21px; letter-spacing: 0.7px; color: #fff;
       transition: color 0.2s;
     }
-    .nav-link:hover { color: rgba(255, 255, 255, 0.7); }
+    /* Underline grows from the left on hover / keyboard focus */
+    .nav-link { position: relative; padding-bottom: 4px; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0); transform-origin: right center;
+      transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
+    @media (prefers-reduced-motion: reduce) { .nav-link::after { transition-duration: 0.01ms; } }
 
     /* Small uppercase section label: Poppins 400 16px, 0.8px tracking, 70% white */
     .ec-eyebrow {
@@ -396,11 +409,11 @@
     <div class="ec-container flex items-center justify-between">
       <!-- Brand Logo (Figma: 129x57) -->
       <a href="#home" class="flex items-center group">
-        <img src="./assets/logo-cropped.png" alt="The Elite Crest" class="h-11 lg:h-[57px] w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+        <img src="./assets/logo/logo-white.png" alt="The Elite Crest" class="h-9 lg:h-[47px] w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
       </a>
 
       <!-- Desktop Navigation (Poppins 400 14px, 0.7px tracking, 50px gaps) -->
-      <nav class="hidden lg:flex items-center gap-10 xl:gap-[50px]">
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8">
         <a href="#home" class="nav-link">HOME</a>
         <a href="#about" class="nav-link">ABOUT</a>
         <a href="#become-a-guest" class="nav-link">BECOME OUR GUEST</a>
@@ -429,7 +442,11 @@
   <!-- ================= HERO SECTION (one full viewport, content centred) ================= -->
   <section id="home" class="relative min-h-[100svh] lg:h-[100svh] lg:min-h-[560px] flex items-center pt-[96px] pb-10 overflow-hidden">
     <div class="absolute inset-0 z-0">
-      <img src="./assets/hero-bg.png" alt="" class="w-full h-full object-cover object-center opacity-95" />
+      <!-- Portrait banner on phones, wide banner everywhere else -->
+      <picture class="block w-full h-full">
+        <source media="(max-width: 767px)" srcset="./assets/hero-mobile.jpg" />
+        <img src="./assets/hero-desktop.jpg" alt="" fetchpriority="high" class="w-full h-full object-cover object-center opacity-95" />
+      </picture>
       <div class="absolute inset-0 bg-gradient-to-t from-[#101010] via-transparent to-[#101010]/50"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-[#101010]/75 via-transparent to-[#101010]/45"></div>
     </div>
@@ -437,7 +454,7 @@
     <div class="relative z-10 ec-container flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
       <!-- Wordmark (Figma: 393x280); shrinks on short screens so the hero always fits one viewport -->
       <h1 class="shrink-0">
-        <img src="./assets/logo-wordmark.png" alt="The Elite Crest" class="w-[220px] sm:w-[300px] lg:w-auto lg:h-[min(280px,34vh)] select-none" />
+        <img src="./assets/logo/wordmark-white.png" alt="The Elite Crest" class="w-[220px] sm:w-[300px] lg:w-auto lg:h-[min(280px,34vh)] select-none" />
       </h1>
 
       <!-- Tagline, bio and CTA (Figma: 492px wide column, 30px / 20px gaps) -->
@@ -506,7 +523,7 @@
           <h2 class="ec-heading host-name font-anton text-white whitespace-nowrap text-[15vw] leading-[1.5] sm:text-[96px] lg:text-[128px] lg:leading-[192px] lg:-mt-5">Sanjay Doshi</h2>
           <!-- Mobile only: host photo sits right under the name -->
           <div class="sm:hidden host-photo-mobile w-full aspect-[521/573] bg-[#101010] overflow-hidden">
-            <img src="./assets/host-sanjay.png" alt="Sanjay Doshi - Host of The Elite Crest" class="w-full h-full object-cover object-top" />
+            <img src="./assets/host-sanjay.jpg" alt="Sanjay Doshi - Host of The Elite Crest" class="w-full h-full object-cover object-top" />
           </div>
           <p class="text-base sm:text-lg leading-[1.5] text-white/70 lg:-mt-[15px]">
             Sanjay Doshi is the host of The Elite Crest, where he sits down with entrepreneurs and business owners from across India. His conversations go past the polished success story to the first customer, the biggest challenges, the failures, and the decisions that were hard to make.
@@ -527,7 +544,7 @@
 
       <!-- Right column: host photo (Figma: 521x573, square corners) -->
       <div class="hidden sm:block w-full max-w-[521px] aspect-[521/573] lg:aspect-auto lg:w-[521px] lg:h-[573px] bg-[#101010] overflow-hidden shrink-0">
-        <img src="./assets/host-sanjay.png" alt="Sanjay Doshi - Host of The Elite Crest" class="w-full h-full object-cover object-top" />
+        <img src="./assets/host-sanjay.jpg" alt="Sanjay Doshi - Host of The Elite Crest" class="w-full h-full object-cover object-top" />
       </div>
     </div>
   </section>
@@ -577,8 +594,8 @@
     <div class="relative z-20 ec-container pt-24 lg:pt-[110px]">
       <!-- Header (Figma: title left 536px wide, note right 362px wide) -->
       <div id="phil-header" class="flex flex-col lg:flex-row lg:justify-between gap-4">
-        <h2 class="ec-heading font-mono font-semibold uppercase text-white text-[28px] sm:text-[36px] lg:text-[48px] leading-[1.19] lg:max-w-[536px]">
-          The Philosophy Behind Elite Crest
+        <h2 class="ec-heading font-mono font-semibold uppercase text-white text-[28px] sm:text-[36px] lg:text-[48px] leading-[1.19] lg:max-w-[660px]">
+          The Philosophy Behind The Elite Crest
         </h2>
         <p class="text-base lg:text-lg leading-[1.5] text-white lg:max-w-[362px]">
           FIVE IDEAS EVERY CONVERSATION IS BUILT AROUND.
@@ -674,8 +691,8 @@
    <div class="nl-stage">
     <div class="ec-container">
       <div class="nl-box">
-        <img src="./assets/logo-icon.png" alt="" aria-hidden="true" class="nl-mark nl-mark-a" />
-        <img src="./assets/logo-icon.png" alt="" aria-hidden="true" class="nl-mark nl-mark-b" />
+        <img src="./assets/logo/mark-white.png" alt="" aria-hidden="true" class="nl-mark nl-mark-a" />
+        <img src="./assets/logo/mark-white.png" alt="" aria-hidden="true" class="nl-mark nl-mark-b" />
 
         <div class="relative z-10 w-full max-w-[486px] flex flex-col gap-10">
           <h2 class="ec-heading nl-copy font-anton text-white text-center text-[52px] sm:text-[64px] lg:text-[80px] leading-none">
@@ -743,7 +760,7 @@
 
         <!-- Logo left, socials + copyright right, aligned to the bottom -->
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
-          <img src="./assets/svgs/logo-footer.svg" alt="The Elite Crest" class="footer-logo h-[clamp(70px,15vh,158px)] w-auto" />
+          <img src="./assets/logo/logo-white.png" alt="The Elite Crest" class="footer-logo h-[clamp(70px,15vh,158px)] w-auto" />
           <div class="flex flex-col sm:items-end gap-2.5">
             <div class="flex items-center gap-10">
               <a href="https://www.youtube.com/@TheEliteCrest" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity" aria-label="YouTube"><img src="./assets/svgs/footer-yt.svg" alt="" class="w-[30px] h-[21px]" /></a>
