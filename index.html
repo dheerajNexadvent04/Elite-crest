@@ -669,7 +669,7 @@
           </label>
           <label class="ec-field sm:col-span-2"><span>Your story in short</span><textarea name="story" rows="3"></textarea></label>
           <!-- Spam trap: hidden from people, bots fill it in -->
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
         </div>
         <button type="submit" class="ec-btn w-full sm:w-[195px] h-10 mt-[22px]">SUBMIT</button>
       </form>
@@ -1117,18 +1117,19 @@
       if (e.key === 'Escape') closeGuestSuccess();
     });
 
-    // Enquiries are emailed to the podcast inbox via FormSubmit (formsubmit.co)
+    // Enquiries are emailed to the podcast inbox via Web3Forms (web3forms.com).
+    // The access key is public by design: it can only send mail to the inbox it was created for.
     const ENQUIRY_INBOX = 'theelitecrestpodcast@gmail.com';
-    const ENQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${ENQUIRY_INBOX}`;
+    const WEB3FORMS_KEY = 'a80b2e41-f180-464f-98f7-ff0b0353b99f';
 
     async function sendEnquiry(fields) {
-      const res = await fetch(ENQUIRY_ENDPOINT, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _template: 'table', _captcha: 'false', ...fields }),
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, from_name: 'The Elite Crest Website', ...fields }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Send failed');
+      if (!res.ok || data.success !== true) throw new Error(data.message || 'Send failed');
     }
 
     guestForm.addEventListener('submit', async (e) => {
@@ -1141,9 +1142,9 @@
       btn.textContent = 'SUBMITTING…';
       try {
         await sendEnquiry({
-          _subject: `New guest application: ${name.trim()}`,
-          _replyto: f.email.value,
-          _honey: f._honey.value,
+          subject: `New guest application: ${name.trim()}`,
+          replyto: f.email.value,
+          botcheck: f.botcheck.checked,
           'Full name': name,
           Email: f.email.value,
           Phone: f.phone.value,
@@ -1170,7 +1171,8 @@
       btn.disabled = true;
       try {
         await sendEnquiry({
-          _subject: 'New newsletter signup',
+          subject: 'New newsletter signup',
+          replyto: form.elements.email.value,
           Email: form.elements.email.value,
           Source: 'Website newsletter form',
         });
