@@ -668,6 +668,8 @@
             </select>
           </label>
           <label class="ec-field sm:col-span-2"><span>Your story in short</span><textarea name="story" rows="3"></textarea></label>
+          <!-- Spam trap: hidden from people, bots fill it in -->
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
         </div>
         <button type="submit" class="ec-btn w-full sm:w-[195px] h-10 mt-[22px]">SUBMIT</button>
       </form>
@@ -715,7 +717,7 @@
           <div class="nl-form flex flex-col gap-[15px]">
             <!-- Underlined email field with inline submit -->
             <form id="newsletter-form" class="flex items-center h-[34px] border-b border-white">
-              <input type="email" required placeholder="Enter your email" aria-label="Email address" class="min-w-0 flex-1 bg-transparent px-2.5 text-base leading-4 uppercase text-white placeholder:text-white/70 focus:outline-none" />
+              <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" class="min-w-0 flex-1 bg-transparent px-2.5 text-base leading-4 uppercase text-white placeholder:text-white/70 focus:outline-none" />
               <button type="submit" class="flex items-center shrink-0 text-white text-sm sm:text-base font-medium uppercase tracking-[0.05em] hover:text-white/70 transition-colors">
                 <span>Get new episodes</span>
                 <svg class="w-[34px] h-[34px] p-[7px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
@@ -1115,24 +1117,70 @@
       if (e.key === 'Escape') closeGuestSuccess();
     });
 
-    guestForm.addEventListener('submit', (e) => {
+    // Enquiries are emailed to the podcast inbox via FormSubmit (formsubmit.co)
+    const ENQUIRY_INBOX = 'theelitecrestpodcast@gmail.com';
+    const ENQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${ENQUIRY_INBOX}`;
+
+    async function sendEnquiry(fields) {
+      const res = await fetch(ENQUIRY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _template: 'table', _captcha: 'false', ...fields }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Send failed');
+    }
+
+    guestForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = guestForm.querySelector('button[type="submit"]');
-      const name = guestForm.elements.name.value;
+      const f = guestForm.elements;
+      const name = f.name.value;
       btn.classList.add('is-loading');
+      btn.disabled = true;
       btn.textContent = 'SUBMITTING…';
-      setTimeout(() => {
-        btn.classList.remove('is-loading');
-        btn.textContent = 'SUBMIT';
+      try {
+        await sendEnquiry({
+          _subject: `New guest application: ${name.trim()}`,
+          _replyto: f.email.value,
+          _honey: f._honey.value,
+          'Full name': name,
+          Email: f.email.value,
+          Phone: f.phone.value,
+          'Business name': f.business.value,
+          Industry: f.industry.value,
+          Role: f.role.options[f.role.selectedIndex].text,
+          'Their story': f.story.value || '-',
+        });
         guestForm.reset();
         openGuestSuccess(name);
-      }, 700);
+      } catch (err) {
+        showToast(`Sorry, that didn't go through. Please try again or email us at ${ENQUIRY_INBOX}.`);
+      } finally {
+        btn.classList.remove('is-loading');
+        btn.disabled = false;
+        btn.textContent = 'SUBMIT';
+      }
     });
 
-    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+    document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      showToast('Subscribed! You will receive new episode alerts directly in your inbox.');
-      e.target.reset();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      try {
+        await sendEnquiry({
+          _subject: 'New newsletter signup',
+          Email: form.elements.email.value,
+          Source: 'Website newsletter form',
+        });
+        showToast('Subscribed! You will receive new episode alerts directly in your inbox.');
+        form.reset();
+      } catch (err) {
+        showToast('Sorry, that didn\'t go through. Please try again in a moment.');
+      } finally {
+        btn.disabled = false;
+      }
     });
     // ===== Newsletter scroll scene =====
     (() => {
