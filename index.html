@@ -1123,13 +1123,26 @@
     const WEB3FORMS_KEY = 'a80b2e41-f180-464f-98f7-ff0b0353b99f';
 
     async function sendEnquiry(fields) {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, from_name: 'The Elite Crest Website', ...fields }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success !== true) throw new Error(data.message || 'Send failed');
+      // Sent as FormData (a "simple" request, so no CORS preflight), with a 20s cap so the button never hangs
+      const body = new FormData();
+      body.append('access_key', WEB3FORMS_KEY);
+      body.append('from_name', 'The Elite Crest Website');
+      for (const [k, v] of Object.entries(fields)) {
+        if (k === 'botcheck') { if (v) body.append(k, 'on'); continue; }
+        body.append(k, v);
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body, signal: ctrl.signal });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success !== true) {
+          console.error('Web3Forms error', res.status, data);
+          throw new Error(data.message || 'Send failed');
+        }
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     guestForm.addEventListener('submit', async (e) => {
